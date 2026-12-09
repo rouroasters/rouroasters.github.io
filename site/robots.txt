@@ -1,0 +1,17 @@
+# ROU Roasters
+# 全站開放索引。下面幾個 AI 搜尋爬蟲另外寫出來，是為了日後調整時一眼看得到。
+# 注意：OAI-SearchBot 是 ChatGPT 搜尋用，GPTBot 是訓練用，兩者分開。
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://rouroasters.github.io/sitemap.xml

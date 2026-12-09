@@ -1,0 +1,224 @@
+/* ROU Roasters — 全站樣式
+   顏色只在這裡改：奶油底、橘、灰藍。 */
+
+/* jf open 粉圓 2.1（SIL OFL 1.1，授權全文：/assets/fonts/OFL.txt）
+   自己放在網站上的子集字體（woff2，約 100 KB）：只保留本站目前用到的字和基本英數字。
+   新文章如果出現子集裡沒有的字，那個字會改用系統字（蘋方、Noto Sans TC、微軟正黑體）顯示。
+   新增文章後請重跑 tools/subset_font.py 重新產生子集。 */
+@font-face {
+  font-family: "jf-openhuninn";
+  src: url("/assets/fonts/jf-openhuninn-2.1-subset.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --cream: #FBF5EA;
+  --cream-deep: #F3E8D4;
+  --orange: #D9653B;
+  --orange-dark: #B44E2A; /* 連結文字用，對比較夠 */
+  --blue-gray: #7F93AE;
+  --blue-gray-dark: #5D6F88;
+  --ink: #3A3330;
+  --ink-soft: #6B615B;
+  --line: #E6D9C3;
+  --radius: 14px;
+  --font: "jf-openhuninn", -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC",
+          "Microsoft JhengHei", "Heiti TC", sans-serif;
+  --measure: 38rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;           /* 17px，手機上中文好讀 */
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--orange-dark); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--orange); }
+a:focus-visible, button:focus-visible {
+  outline: 2px dashed var(--orange);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute; left: -999px; top: 0;
+  background: var(--ink); color: var(--cream); padding: 0.5rem 1rem;
+}
+.skip-link:focus { left: 1rem; top: 1rem; z-index: 10; }
+
+.wrap {
+  width: 100%;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ---------- 頁首 ---------- */
+.site-header {
+  border-bottom: 1px dashed var(--line);
+}
+.site-header .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding-top: 1rem; padding-bottom: 1rem;
+}
+.brand {
+  font-size: 1.25rem; color: var(--orange); text-decoration: none; letter-spacing: 0.04em;
+}
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.25rem; }
+.site-nav a { color: var(--ink); text-decoration: none; padding: 0.25rem 0; }
+.site-nav a:hover, .site-nav a[aria-current="page"] {
+  color: var(--orange-dark);
+  border-bottom: 2px solid var(--orange);
+}
+
+/* ---------- 主要內容 ---------- */
+main { padding: 2rem 0 3.5rem; }
+
+h1, h2, h3 { font-weight: 400; line-height: 1.4; color: var(--ink); }
+h1 { font-size: 1.75rem; margin: 0.5rem 0 0.75rem; }
+h2 { font-size: 1.35rem; margin: 2.5rem 0 0.75rem; }
+h3 { font-size: 1.15rem; margin: 1.75rem 0 0.25rem; }
+h2::before {
+  content: ""; display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.5em;
+  border-radius: 50%; background: var(--orange); vertical-align: 0.12em;
+}
+
+p { margin: 0 0 1rem; }
+
+.muted { color: var(--ink-soft); }
+.meta { color: var(--blue-gray-dark); font-size: 0.9rem; }
+.nowrap { white-space: nowrap; }
+
+/* 首頁 */
+.hero { padding: 1.5rem 0 1rem; }
+.hero h1 { font-size: 1.9rem; }
+.hero .lead { font-size: 1.15rem; max-width: var(--measure); }
+.hero-note {
+  display: inline-block; margin-top: 0.5rem; padding: 0.35rem 0.9rem;
+  border: 1px solid var(--blue-gray); border-radius: 999px; color: var(--blue-gray-dark);
+  font-size: 0.9rem;
+}
+
+.section-title { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.section-title a { font-size: 0.95rem; }
+
+/* 文章卡片 */
+.post-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 1.25rem; }
+.post-card {
+  background: #fff8ee;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+/* 封面是直式 4:5，手機上整張顯示，不裁掉左邊直排標題 */
+.post-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
+.post-card .body { padding: 1rem 1.1rem 1.2rem; }
+.post-card h2, .post-card h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
+.post-card h2::before { content: none; }
+.post-card :is(h2,h3) a { color: var(--ink); text-decoration: none; }
+.post-card :is(h2,h3) a:hover { color: var(--orange-dark); }
+.post-card p { margin: 0.4rem 0 0; color: var(--ink-soft); font-size: 0.98rem; }
+
+@media (min-width: 40rem) {
+  .post-card { grid-template-columns: 15rem 1fr; }
+  .post-card img { aspect-ratio: 4 / 5; height: auto; align-self: start; }
+}
+
+/* ---------- 文章頁 ---------- */
+.article { max-width: var(--measure); margin: 0 auto; }
+
+.breadcrumb ol { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem; font-size: 0.85rem; color: var(--blue-gray-dark); }
+.breadcrumb li + li::before { content: "›"; margin-right: 0.25rem; }
+.breadcrumb a { color: var(--blue-gray-dark); }
+
+.answer {
+  background: var(--cream-deep);
+  border-left: 4px solid var(--orange);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1rem 1.1rem;
+  margin: 1.25rem 0 1.5rem;
+}
+.answer p:last-child { margin-bottom: 0; }
+
+figure { margin: 1.5rem 0; }
+figure img { border-radius: var(--radius); border: 1px solid var(--line); }
+figcaption { font-size: 0.85rem; color: var(--blue-gray-dark); margin-top: 0.5rem; }
+
+.shop {
+  border-top: 1px dashed var(--line);
+  padding-top: 0.25rem;
+  margin-top: 1.5rem;
+}
+.shop h3 { display: flex; align-items: baseline; gap: 0.6rem; }
+.shop .num {
+  flex: none;
+  display: inline-grid; place-items: center;
+  width: 1.8rem; height: 1.8rem; border-radius: 50%;
+  background: var(--orange); color: #fff; font-size: 0.95rem; line-height: 1;
+}
+.facts { margin: 0.5rem 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.15rem 0.9rem; font-size: 0.95rem; }
+.facts dt { color: var(--blue-gray-dark); }
+.facts dd { margin: 0; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+th, td { text-align: left; padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 400; color: var(--blue-gray-dark); }
+td.closed { color: var(--orange-dark); white-space: nowrap; }
+
+.note {
+  border: 1px dashed var(--blue-gray);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.1rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+.note p:last-child { margin-bottom: 0; }
+
+.refs { font-size: 0.92rem; padding-left: 1.2rem; }
+.refs li { margin-bottom: 0.35rem; }
+
+/* 關於頁、404 */
+.prose { max-width: var(--measure); margin: 0 auto; }
+.prose ul { padding-left: 1.2rem; }
+
+.center { text-align: center; }
+.big-404 { font-size: 4rem; color: var(--orange); margin: 1rem 0 0; line-height: 1; }
+
+/* ---------- 頁尾 ---------- */
+.site-footer {
+  border-top: 1px dashed var(--line);
+  padding: 1.75rem 0 2.5rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
+.site-footer a { color: var(--ink); }
+
+@media (min-width: 48rem) {
+  body { font-size: 1.125rem; }
+  h1 { font-size: 2.1rem; }
+  .hero h1 { font-size: 2.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}

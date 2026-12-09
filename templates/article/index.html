@@ -1,0 +1,147 @@
+<!doctype html>
+<!--
+  文章範本。用法見 README「新增文章」。
+  1. 把整個 templates/article 資料夾複製到 site/blog/你的-slug/
+  2. 把所有【】的地方換掉；SLUG 換成資料夾名稱（英文小寫、用 - 連接）
+  3. 寫完、檢查完，刪掉下面那行 robots noindex（留著就會被當成草稿）
+  4. 在專案根目錄跑 python3 tools/build_index.py
+-->
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex"><!-- 草稿標記：發布前刪掉這一行 -->
+  <title>【文章標題，建議 30 字內】｜ROU Roasters</title>
+  <meta name="description" content="【60–120 字的摘要，直接回答標題的問題】">
+  <link rel="canonical" href="https://rouroasters.github.io/blog/SLUG/">
+  <meta name="author" content="ROU Roasters">
+  <meta name="theme-color" content="#FBF5EA">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ROU Roasters">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="【文章標題】">
+  <meta property="og:description" content="【一句話摘要】">
+  <meta property="og:url" content="https://rouroasters.github.io/blog/SLUG/">
+  <meta property="og:image" content="https://rouroasters.github.io/blog/SLUG/cover.jpg">
+  <meta property="og:image:alt" content="【封面圖描述】">
+  <meta property="article:published_time" content="【YYYY-MM-DD】T00:00:00+08:00">
+  <meta property="article:modified_time" content="【YYYY-MM-DD】T00:00:00+08:00">
+  <meta property="article:author" content="ROU Roasters">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="【文章標題】">
+  <meta name="twitter:description" content="【一句話摘要】">
+  <meta name="twitter:image" content="https://rouroasters.github.io/blog/SLUG/cover.jpg">
+  <meta name="twitter:image:alt" content="【封面圖描述】">
+
+  <link rel="preload" href="/assets/fonts/jf-openhuninn-2.1-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "【文章標題】",
+    "description": "【一句話摘要】",
+    "image": ["https://rouroasters.github.io/blog/SLUG/cover.jpg"],
+    "datePublished": "【YYYY-MM-DD】T00:00:00+08:00",
+    "dateModified": "【YYYY-MM-DD】T00:00:00+08:00",
+    "inLanguage": "zh-Hant-TW",
+    "author": { "@type": "Organization", "name": "ROU Roasters", "url": "https://rouroasters.github.io/" },
+    "publisher": { "@type": "Organization", "name": "ROU Roasters", "url": "https://rouroasters.github.io/" },
+    "mainEntityOfPage": "https://rouroasters.github.io/blog/SLUG/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://rouroasters.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "文章", "item": "https://rouroasters.github.io/blog/" },
+      { "@type": "ListItem", "position": 3, "name": "【短標題】" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">ROU Roasters</a>
+      <nav class="site-nav" aria-label="主選單">
+        <ul>
+          <li><a href="/blog/" aria-current="page">文章</a></li>
+          <li><a href="/about/">關於</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <article class="article">
+        <nav class="breadcrumb" aria-label="麵包屑">
+          <ol>
+            <li><a href="/">首頁</a></li>
+            <li><a href="/blog/">文章</a></li>
+            <li aria-current="page">【短標題】</li>
+          </ol>
+        </nav>
+
+        <header>
+          <h1>【文章標題】</h1>
+          <p class="meta">
+            ROU Roasters ·
+            <span class="nowrap">發布 <time datetime="【YYYY-MM-DD】">【YYYY-MM-DD】</time></span> ·
+            <span class="nowrap">最後更新 <time datetime="【YYYY-MM-DD】">【YYYY-MM-DD】</time></span>
+          </p>
+        </header>
+
+        <!-- 直接答案：開頭 2–4 句回答標題的問題 -->
+        <div class="answer">
+          <p>【直接答案】</p>
+        </div>
+
+        <figure>
+          <picture>
+            <source srcset="cover.webp" type="image/webp">
+            <img src="cover.jpg" width="1080" height="1350" alt="【一句話描述畫面和重點資訊】">
+          </picture>
+          <figcaption>【圖說】</figcaption>
+        </figure>
+
+        <!-- 小標題用讀者會問的問句 -->
+        <h2>【問句小標題一？】</h2>
+        <p>【內文。可查證的句子都要在參考資料找得到來源。】</p>
+
+        <h2>【問句小標題二？】</h2>
+        <p>【內文】</p>
+
+        <h2>這篇怎麼整理的？</h2>
+        <div class="note">
+          <p>【資料從哪來、哪裡證據比較弱、查證日期】</p>
+          <p>如果你發現資料過時或寫錯，歡迎私訊 <a href="https://www.instagram.com/rouroasters/" rel="noopener">IG @rouroasters</a> 告訴我們。</p>
+        </div>
+
+        <h2>參考資料</h2>
+        <ul class="refs">
+          <li><a href="【網址】" rel="noopener">【來源名稱】</a>，【機構或作者】，【發布日】；查看日【YYYY-MM-DD】。</li>
+        </ul>
+
+        <p class="meta"><a href="/blog/">← 回到所有文章</a></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span>2026</span> ROU Roasters</p>
+      <p>Instagram：<a href="https://www.instagram.com/rouroasters/" rel="noopener">@rouroasters</a></p>
+    </div>
+  </footer>
+</body>
+</html>
