@@ -697,3 +697,150 @@ html.story-modal-open { overflow: hidden; }
   .faq.is-ready .faq-panel, .faq.is-ready .faq-item:not(.is-open) .faq-panel,
   .back-to-top, .back-to-top.is-visible, .related-card a { transition: none; }
 }
+
+/* ==========================================================================
+   店名下方的 Instagram 嵌入、店名旁「只收現金」標籤、參考資料收合
+   ========================================================================== */
+.shop .ig-embed-wrap--shop {
+  margin: 1rem 0 1.25rem;
+  text-align: left;
+}
+.shop .ig-embed-wrap--shop blockquote.instagram-media,
+.shop .ig-embed-wrap--shop iframe.instagram-media {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+/* embed.js 載入前的替代區塊：固定高度，避免載入後版面跳動 */
+.shop .ig-embed-wrap--shop blockquote.instagram-media { min-height: 28rem; }
+
+.shop-name .shop-badge {
+  display: inline-block;
+  vertical-align: 0.28em;
+  margin-left: 0.4rem;
+  padding: 0.12rem 0.65rem 0.16rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: #fff;
+  background: #A84B28;
+  border-radius: 999px;
+}
+
+.refs-box {
+  margin: 2.5rem 0 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.refs-box > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3rem;
+  padding: 0.35rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+.refs-box > summary::-webkit-details-marker { display: none; }
+.refs-box > summary .refs-title { margin: 0; }
+.refs-box > summary::after {
+  content: "";
+  flex: none;
+  width: 0.55rem; height: 0.55rem;
+  margin-right: 0.35rem;
+  border-right: 1.5px solid var(--blue-gray-dark);
+  border-bottom: 1.5px solid var(--blue-gray-dark);
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform 200ms ease;
+}
+.refs-box[open] > summary::after { transform: translateY(25%) rotate(-135deg); }
+.refs-box > summary:focus-visible { outline: 2px dashed var(--orange); outline-offset: 3px; border-radius: 4px; }
+.refs-box > .refs { margin: 0.25rem 0 1rem; }
+@media (prefers-reduced-motion: reduce) { .refs-box > summary::after { transition: none; } }
+
+/* ==========================================================================
+   去卡片化（2026-12-10）：拿掉圓角卡片、底色、粗左線，改用留白＋1px 細分隔線
+   ========================================================================== */
+/* 開頭摘要：不放底色與左粗線，只用上下細線 */
+.article .answer {
+  background: none;
+  border-left: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 1rem 0;
+  margin: 1.5rem 0 2rem;
+}
+
+/* 查證方法（收在「查證方法與參考資料」裡）：拿掉虛線框 */
+.refs-box .note {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font-size: 0.95rem;
+}
+.refs-box .refs-sub { margin: 0.5rem 0 0.5rem; font-size: 1rem; font-weight: 400; color: var(--ink); }
+.refs-box > .refs { margin-top: 1rem; }
+
+/* FAQ：細分隔線清單，預設收合（原生 details，不需 JS） */
+.faq { margin: 3rem 0 0; }
+.faq-list { display: block; border-top: 1px solid var(--line); }
+.faq-item { margin: 0; border-bottom: 1px solid var(--line); }
+.faq-q {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 3rem; padding: 0.6rem 0;
+  font-size: 1rem; line-height: 1.5;
+  cursor: pointer; list-style: none;
+}
+.faq-q::-webkit-details-marker { display: none; }
+.faq-q::after {
+  content: ""; flex: none;
+  width: 0.5rem; height: 0.5rem; margin-right: 0.35rem;
+  border-right: 1.5px solid var(--blue-gray-dark);
+  border-bottom: 1.5px solid var(--blue-gray-dark);
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform 200ms ease;
+}
+.faq-item[open] > .faq-q::after { transform: translateY(25%) rotate(-135deg); }
+.faq-q:hover { color: #A84B28; }
+.faq-q:focus-visible { outline: 2px dashed var(--orange); outline-offset: 3px; border-radius: 4px; }
+.faq-body {
+  margin: 0; padding: 0 0 1rem;
+  background: none; border-left: 0; border-radius: 0;
+  font-size: 0.97rem; line-height: 1.8;
+}
+
+/* 分享（文末精簡版）：無外框、無底色 */
+.share.share--slim {
+  margin: 3rem 0 0; padding: 1.5rem 0 0;
+  background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0;
+}
+.share--slim .share-title { margin: 0 0 0.8rem; font-size: 1rem; color: var(--ink); }
+.share--slim .share-btn { background: transparent; border-color: var(--line); min-height: 2.4rem; padding: 0.25rem 0.8rem; font-size: 0.9rem; }
+
+/* 延伸閱讀：細分隔線清單，無卡片 */
+.related { margin: 3rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.related-list { display: block; gap: 0; margin-top: 0.5rem; border-top: 0; }
+.related-card { border-bottom: 1px solid var(--line); }
+.related-card a {
+  padding: 0.9rem 0;
+  background: none; border: 0; border-radius: 0;
+}
+.related-card a:hover, .related-card a:focus-visible { background: none; border-color: transparent; }
+.related-card a:hover strong { text-decoration: underline; text-underline-offset: 0.2em; }
+@media (min-width: 40rem) { .related-list { grid-template-columns: none; } }
+
+/* 回到頂端：更小、更低調 */
+.back-to-top {
+  width: 2.25rem; height: 2.25rem;
+  color: var(--ink-soft); background: rgba(251, 245, 234, 0.92);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.back-to-top:hover { color: #A84B28; background: #fff; border-color: #C85A32; }
+.back-to-top svg { width: 16px; height: 16px; }
+
+/* 店家區塊：留白加大，分隔只用 1px 細線 */
+.shop { padding: 2.25rem 0; }
+.shop-reviews { margin-top: 2rem; padding-top: 1.5rem; }
