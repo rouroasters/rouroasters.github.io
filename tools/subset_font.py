@@ -31,7 +31,8 @@ OUT = ROOT / "site" / "assets" / "fonts" / "jf-openhuninn-2.1-subset.woff2"
 def collect_chars() -> set[str]:
     chars: set[str] = set()
     files = list((ROOT / "site").rglob("*.html")) + list((ROOT / "site").rglob("*.css")) \
-        + list((ROOT / "templates").rglob("*.html"))
+        + list((ROOT / "templates").rglob("*.html")) \
+        + list((ROOT / "site" / "assets" / "js").rglob("*.js"))
     for f in files:
         t = f.read_text(encoding="utf-8")
         t = re.sub(r"<!--.*?-->", "", t, flags=re.S)
