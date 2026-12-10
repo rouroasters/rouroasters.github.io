@@ -162,41 +162,50 @@ figure { margin: 1.5rem 0; }
 figure img { border-radius: var(--radius); border: 1px solid var(--line); }
 figcaption { font-size: 0.85rem; color: var(--blue-gray-dark); margin-top: 0.5rem; }
 
+/* 店家卡片：標題列（編號·店名＋星等＋標籤）＋左圖右文（手機上下排） */
 .shop {
-  border-top: 1px dashed var(--line);
-  padding-top: 0.25rem;
-  margin-top: 1.5rem;
+  margin: 2rem 0 0;
+  padding: 1.1rem 1.1rem 1.25rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 4px);
 }
-.shop h3 { display: flex; align-items: baseline; gap: 0.6rem; }
-.shop .num {
-  flex: none;
-  display: inline-grid; place-items: center;
-  width: 1.8rem; height: 1.8rem; border-radius: 50%;
-  background: var(--orange); color: #fff; font-size: 0.95rem; line-height: 1;
+.shop + .shop { margin-top: 2.25rem; }
+.shop-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.9rem; padding-bottom: 0.7rem; border-bottom: 1px dashed var(--line); }
+.shop-head h3 { margin: 0; font-size: 1.2rem; line-height: 1.4; flex: 1 1 100%; }
+.shop .num { color: var(--orange); font-variant-numeric: tabular-nums; }
+.shop .dot { color: var(--blue-gray-dark); }
+.shop .rating { margin: 0; font-size: 0.95rem; }
+.shop .rating .star { color: #e8a21c; }
+.shop .rating .count { color: var(--blue-gray-dark); font-size: 0.88rem; }
+.shop .tags { margin: 0; display: flex; gap: 0.4rem; }
+.shop .tag {
+  display: inline-block; padding: 0.05rem 0.6rem; font-size: 0.8rem; line-height: 1.6;
+  border: 1px solid var(--line); border-radius: 999px; color: var(--blue-gray-dark); text-decoration: none;
+  background: var(--cream-deep);
 }
-/* 每家店：手機上下排（截圖在上），桌機左圖右文 */
-.shop-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem 2rem; align-items: start; }
-.shop-grid .gmap { margin: 0.75rem 0 0; }
-.gmap img { width: 100%; max-width: 27.6rem; height: auto; background: #fff; }
-.shop-text > :first-child { margin-top: 0.75rem; }
-.reviews { margin-top: 1rem; padding: 0.8rem 1rem; background: var(--cream-deep); border-radius: var(--radius); }
+.shop .tag:hover, .shop .tag:focus-visible { border-color: var(--orange); color: var(--orange); }
+.shop-grid { display: grid; grid-template-columns: 1fr; gap: 1rem 1.75rem; align-items: start; margin-top: 1rem; }
+.shop-grid .gmap { margin: 0; }
+.gmap img { width: 100%; max-width: 22rem; height: auto; background: #fff; }
+.shop-text > :first-child { margin-top: 0; }
+.shop .shop-note { margin: 0 0 0.9rem; }
+.reviews { margin: 0; padding: 0.8rem 1rem; background: var(--cream-deep); border-radius: var(--radius); }
 .reviews h4 { margin: 0 0 0.4rem; font-size: 1rem; font-weight: 400; color: var(--blue-gray-dark); }
 .reviews ol { margin: 0; padding-left: 1.3rem; }
 .reviews li { margin-bottom: 0.35rem; }
-.reviews .meta { margin: 0.5rem 0 0; font-size: 0.85rem; }
+.reviews li:last-child { margin-bottom: 0; }
+.shop .source { margin: 0.7rem 0 0; font-size: 0.8rem; line-height: 1.6; color: var(--blue-gray-dark); opacity: 0.85; }
 
 @media (min-width: 56rem) {
-  /* 桌機：文章區放寬，文字段落維持舒服的行寬，只有每家店的區塊用左圖右文 */
+  /* 桌機：文章區放寬，文字段落維持舒服的行寬，每家店的卡片用左圖右文 */
   .article { max-width: none; margin: 0; }
   .article > :not(.shop) { max-width: var(--measure); }
-  .shop-grid { grid-template-columns: 24rem minmax(0, 1fr); }
-  .shop-grid .gmap { margin-top: 0.5rem; }
-  .shop-text > :first-child { margin-top: 0.5rem; }
+  .shop { max-width: 58rem; padding: 1.25rem 1.5rem 1.5rem; }
+  .shop-head h3 { flex: 0 1 auto; }
+  .shop .tags { margin-left: auto; }
+  .shop-grid { grid-template-columns: 20rem minmax(0, 1fr); }
 }
-
-.facts { margin: 0.5rem 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.15rem 0.9rem; font-size: 0.95rem; }
-.facts dt { color: var(--blue-gray-dark); }
-.facts dd { margin: 0; }
 
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
