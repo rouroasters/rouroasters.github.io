@@ -259,3 +259,5 @@ td.closed { color: var(--orange-dark); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; }
 }
+
+.hero .lead { text-wrap: balance; }
