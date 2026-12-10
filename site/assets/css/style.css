@@ -140,6 +140,9 @@ p { margin: 0 0 1rem; }
 }
 
 /* ---------- 文章頁 ---------- */
+/* 副標：緊接 H1 下方 */
+.subtitle { font-size: 1.08rem; line-height: 1.7; color: var(--ink-soft); margin: 0.25rem 0 0.9rem; max-width: var(--measure); }
+
 .article { max-width: var(--measure); margin: 0 auto; }
 
 .breadcrumb ol { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem; font-size: 0.85rem; color: var(--blue-gray-dark); }
