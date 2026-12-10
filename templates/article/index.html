@@ -65,6 +65,27 @@
     ]
   }
   </script>
+  <!-- FAQ-JSONLD:START -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "zh-Hant-TW",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "【問題一？】",
+        "acceptedAnswer": { "@type": "Answer", "text": "【答案一（純文字，和頁面上的答案一致）】" }
+      },
+      {
+        "@type": "Question",
+        "name": "【問題二？】",
+        "acceptedAnswer": { "@type": "Answer", "text": "【答案二】" }
+      }
+    ]
+  }
+  </script>
+  <!-- FAQ-JSONLD:END -->
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -121,6 +142,15 @@
         <h2>【問句小標題二？】</h2>
         <p>【內文】</p>
 
+        <!-- Instagram 官方嵌入範例（要用時，把整段註解打開，貼上 Instagram「嵌入」給的 blockquote；
+             每頁 embed.js 只放一次，放在 </body> 前。只嵌公開貼文，嵌店家貼文前先確認對方沒關閉嵌入，最好先 tag 或問過店家。）
+        <div class="ig-embed-wrap">
+          【貼上 Instagram 嵌入碼的 <blockquote class="instagram-media" ...>…</blockquote>】
+          <p class="ig-embed-caption">來源：<a href="【貼文網址】" rel="noopener">@【帳號】</a> 的 Instagram 貼文</p>
+        </div>
+        <script async src="https://www.instagram.com/embed.js"></script>
+        -->
+
         <h2>這篇怎麼整理的？</h2>
         <div class="note">
           <p>【資料從哪來、哪裡證據比較弱、查證日期】</p>
@@ -131,6 +161,35 @@
         <ul class="refs">
           <li><a href="【網址】" rel="noopener">【來源名稱】</a>，【機構或作者】，【發布日】；查看日【YYYY-MM-DD】。</li>
         </ul>
+
+        <!-- FAQ:START -->
+        <!-- 「還想知道什麼？」互動問答：放 4–5 題讀者真的會問的問題。
+             答案只能寫文章本文已經有、也查證過的事實；改完請同步改 <head> 裡的 FAQPage JSON-LD（文字要一致）。
+             不想放問答，就把這一整段和 <head> 裡的 FAQ-JSONLD 一起刪掉。
+             需要 /assets/js/site.js（頁尾已載入）。-->
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">還想知道什麼？</h2>
+          <p class="faq-lead">點問題看答案。內容都來自上面整理的資料。</p>
+          <div class="faq-list">
+            <div class="faq-item">
+              <h3 class="faq-q"><button class="faq-btn" type="button" id="faq-q1" aria-controls="faq-a1"><span>【問題一？】</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+              <div class="faq-panel" id="faq-a1" role="region" aria-labelledby="faq-q1"><div class="faq-panel-inner"><div class="faq-body">
+                <p>【答案一。只寫本文已有、查證過的內容。】</p>
+              </div></div></div>
+            </div>
+            <div class="faq-item">
+              <h3 class="faq-q"><button class="faq-btn" type="button" id="faq-q2" aria-controls="faq-a2"><span>【問題二？】</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+              <div class="faq-panel" id="faq-a2" role="region" aria-labelledby="faq-q2"><div class="faq-panel-inner"><div class="faq-body">
+                <p>【答案二】</p>
+                <ul>
+                  <li>【需要列點時用清單】</li>
+                </ul>
+              </div></div></div>
+            </div>
+            <!-- 依序複製 faq-item，id 改成 faq-q3／faq-a3… -->
+          </div>
+        </section>
+        <!-- FAQ:END -->
 
         <section class="share" data-share-title="【文章標題】" data-share-url="https://rouroasters.github.io/blog/SLUG/" data-story-image="./story-share.jpg" data-ig-post-url="" aria-labelledby="share-title">
           <h2 id="share-title">分享這篇文章</h2>
@@ -148,6 +207,10 @@
           <p class="share-status" role="status" aria-live="polite"></p>
         </section>
 
+        <!-- RELATED:START -->
+        <!-- 這一段由 tools/build_index.py 產生（延伸閱讀） -->
+        <!-- RELATED:END -->
+
         <p class="meta"><a href="/blog/">← 回到所有文章</a></p>
       </article>
     </div>
@@ -163,6 +226,8 @@
       </ul>
     </div>
   </footer>
+  <button class="back-to-top" type="button" aria-label="回到頂端" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 15 7-7 7 7"/></svg></button>
 <script src="/assets/js/share.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
 </body>
 </html>

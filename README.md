@@ -120,3 +120,10 @@ DNS 設定依 GitHub 文件「Managing a custom domain for your GitHub Pages sit
 - 沒有 FAQ schema、沒有 llms.txt（依 geo-seo-spec：Google 不用 llms.txt；FAQ 版位目前只給政府與健康網站）。
 - 作者一律是「ROU Roasters」，沒有個人姓名。
 - 沒有 JavaScript。之後接商店（例如 `shop.rouroasters.com`）時，只要在頁首選單加一個連結。
+
+## 文章頁小功能（2026-12-10 新增）
+
+- **還想知道什麼？問答**：文章裡 `<!-- FAQ:START -->…<!-- FAQ:END -->` 是互動問答，`<head>` 裡 `<!-- FAQ-JSONLD:START -->…` 是同內容的 FAQPage 結構化資料。範本裡有空白版本。這篇的問答內容寫在 `tools/faq_block.py`（HTML 和 JSON-LD 從同一份資料產生）。答案只能寫本文已有、查證過的事實。
+- **延伸閱讀**：`<!-- RELATED:START -->…<!-- RELATED:END -->` 由 `tools/build_index.py` 產生（其他文章最多 2 篇＋「所有文章與咖啡指南」「關於 ROU Roasters」兩張固定卡片）。新文章從範本複製，標記已經在裡面。
+- **回到頂端按鈕與問答的開合**：`site/assets/js/site.js`；文章頁底部要有 `<button class="back-to-top" …>` 和 `<script src="/assets/js/site.js" defer>`（範本已有）。
+- **Instagram 官方嵌入**：樣式在 `style.css` 的 `.ig-embed-wrap`，用法範例在範本裡（註解）。

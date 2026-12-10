@@ -8,6 +8,9 @@
        site/index.html       <!-- POSTS:LATEST:START --> ... <!-- POSTS:LATEST:END -->（最新 3 篇）
        site/blog/index.html  <!-- POSTS:ALL:START -->    ... <!-- POSTS:ALL:END -->（全部）
   3. 重新產生 site/sitemap.xml。
+  3b. 把「延伸閱讀」寫進每篇文章的 <!-- RELATED:START --> ... <!-- RELATED:END -->：
+      其他文章（最新優先，最多 RELATED_MAX 篇，不含自己）＋固定的「所有文章與咖啡指南」「關於 ROU Roasters」卡片。
+      現在只有一篇文章，所以只會出現兩張固定卡片；之後新增文章，會自動出現在其他文章的延伸閱讀裡。
   4. 把 site/ 和 templates/ 裡的網站網址（canonical、og:url、og:image、JSON-LD、robots.txt 的 Sitemap）
      統一換成下面的 SITE_URL。
 
@@ -35,6 +38,7 @@ KNOWN_SITE_URLS = [
     "https://rouroasters.github.io",
 ]
 LATEST_COUNT = 3
+RELATED_MAX = 2   # 延伸閱讀最多放幾篇其他文章（另外固定有 2 張連結卡片）
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -157,6 +161,44 @@ def fill(path: Path, marker: str, posts: list[dict], h: str) -> None:
     print(f"  已更新 {path.relative_to(ROOT)}（{len(posts)} 篇）")
 
 
+RELATED_FIXED = [
+    ("/blog/", "所有文章與咖啡指南", "咖啡知識與咖啡廳整理，每篇都標了發布日期和查證來源。"),
+    ("/about/", "關於 ROU Roasters", "品牌簡介，以及發現資料有誤時怎麼聯絡。"),
+]
+
+
+def related_block(current_slug: str, posts: list[dict], indent: str) -> str:
+    e = html.escape
+    others = [p for p in posts if p["slug"] != current_slug][:RELATED_MAX]
+    cards = [(p["url"], p["title"], p["desc"]) for p in others] + RELATED_FIXED
+    li = "".join(
+        f'{indent}    <li class="related-card"><a href="{e(u)}"><strong>{e(t)}</strong><span>{e(d)}</span></a></li>\n'
+        for u, t, d in cards
+    )
+    return (f'{indent}<!-- RELATED:START -->\n'
+            f'{indent}<!-- 這一段由 tools/build_index.py 產生，手動修改會被覆蓋 -->\n'
+            f'{indent}<section class="related" aria-labelledby="related-title">\n'
+            f'{indent}  <h2 id="related-title">延伸閱讀</h2>\n'
+            f'{indent}  <ul class="related-list">\n{li}{indent}  </ul>\n'
+            f'{indent}</section>\n'
+            f'{indent}<!-- RELATED:END -->')
+
+
+def fill_related(posts: list[dict]) -> None:
+    pattern = re.compile(r"([ \t]*)<!-- RELATED:START -->.*?<!-- RELATED:END -->", flags=re.S)
+    for page in sorted(BLOG.glob("*/index.html")):
+        doc = page.read_text(encoding="utf-8")
+        m = pattern.search(doc)
+        if not m:
+            print(f"  提醒：{page.relative_to(ROOT)} 沒有 RELATED 標記，略過延伸閱讀")
+            continue
+        block = related_block(page.parent.name, posts, m.group(1))
+        new_doc = doc[:m.start()] + block + doc[m.end():]
+        if new_doc != doc:
+            page.write_text(new_doc, encoding="utf-8")
+        print(f"  已更新延伸閱讀 {page.relative_to(ROOT)}")
+
+
 def sitemap(posts: list[dict]) -> None:
     newest = max((p["modified"] for p in posts), default="2026-12-09")
     rows = []
@@ -180,6 +222,7 @@ def main() -> None:
     posts = load_posts()
     fill(SITE / "index.html", "LATEST", posts[:LATEST_COUNT], "h3")   # 首頁在 h2「最新文章」底下
     fill(BLOG / "index.html", "ALL", posts, "h2")                    # 列表頁在 h1 底下
+    fill_related(posts)
     sitemap(posts)
     print("完成。")
 
