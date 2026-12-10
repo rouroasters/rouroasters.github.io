@@ -41,6 +41,14 @@
     }
     btn.classList.add('is-done');
     setTimeout(function () { btn.classList.remove('is-done'); }, 2500);
+    // 圖示版分享列沒有文字標籤：改用區塊裡的狀態列顯示提示
+    var box = btn.closest('[data-share-title]');
+    var st = box && box.querySelector('.share-status');
+    if (st && (!label || getComputedStyle(label).position === 'absolute')) {
+      st.textContent = message;
+      clearTimeout(st._t);
+      st._t = setTimeout(function () { st.textContent = ''; }, 2500);
+    }
   }
 
   /* ---------- 限動圖預覽 Modal（整個頁面共用一個） ---------- */

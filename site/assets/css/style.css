@@ -844,3 +844,58 @@ html.story-modal-open { overflow: hidden; }
 /* 店家區塊：留白加大，分隔只用 1px 細線 */
 .shop { padding: 2.25rem 0; }
 .shop-reviews { margin-top: 2rem; padding-top: 1.5rem; }
+
+/* ==========================================================================
+   t25：分享列改成單排純圖示、營業時間與地址文字下拉、結尾句
+   ========================================================================== */
+.share .share-list { flex-wrap: nowrap; gap: 0.6rem; }
+.share .share-btn {
+  width: 2.75rem; height: 2.75rem; min-height: 0;
+  padding: 0; justify-content: center; gap: 0;
+  border-radius: 50%;
+  background: transparent; border: 1px solid var(--line);
+  position: relative;
+}
+.share .share-btn > span {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.share .share-btn svg { width: 20px; height: 20px; }
+.share--compact { flex-wrap: nowrap; }
+.share .share-status { font-size: 0.85rem; }
+
+/* 營業時間與地址：純文字下拉，無底色 */
+.shop-info-body--text {
+  padding: 0.25rem 0 1.25rem;
+  background: none;
+}
+.shop-info-addr, .shop-info-pay {
+  margin: 0 0 0.75rem;
+  font-size: 0.9375rem; line-height: 1.7;
+  color: var(--shop-body);
+}
+.shop-info-addr > span, .shop-info-pay > span {
+  display: inline-block; min-width: 3rem;
+  margin-right: 0.75rem;
+  font-size: 0.8125rem; color: var(--shop-muted);
+}
+.shop-info-pay { margin-top: 0.75rem; margin-bottom: 0; }
+.shop-hours { margin: 0; max-width: 22rem; }
+.shop-hours-row {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--shop-line);
+  font-size: 0.9375rem; line-height: 1.6;
+}
+.shop-hours-row dt { color: var(--shop-body); }
+.shop-hours-row dd { margin: 0; color: var(--shop-heading); font-variant-numeric: tabular-nums; }
+.shop-hours-row dd.is-closed { color: var(--shop-accent-text); }
+.shop-info-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.78rem; line-height: 1.6;
+  color: var(--shop-muted);
+}
+
+.closing-line { margin: 2.5rem 0 0; }
+.shop .shop-rating { margin: 0.35rem 0 0; }
+.shop .shop-rating + .ig-embed-wrap--shop { margin-top: 1rem; }

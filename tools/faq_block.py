@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-一次性工具：把文末「出發前的小提醒」問答區塊（3 題，<details> 收合）（HTML + FAQPage JSON-LD）寫進指定文章。
+一次性工具：把文末「出發前的小提醒」問答區塊（2 題，<details> 收合）（HTML + FAQPage JSON-LD）寫進指定文章。
 問答內容只寫在這個檔案的 FAQ 裡，HTML 和 JSON-LD 都從同一份資料產生，兩邊文字一定一致。
 每個答案的每個事實，都要能在該文章本文裡找到。
 
@@ -14,30 +14,20 @@ from pathlib import Path
 # 每題：(問題, [段落或清單])；清單用 ("ul", [項目…])；文字可含 <strong>、<time>，JSON-LD 會去掉標籤。
 FAQ = [
     ("哪些店家只收現金？", [
-        "necessary coffee roasters：有 5 則 Google 評論提醒只收現金。",
-        "Coffee Immerse 沈浸咖啡：有 4 則 Google 評論提到只收現金或轉帳。",
-        "以上是評論者的說法，不是店家公告。其他 5 間，這篇沒有整理付款方式。",
+        "如果平常習慣用信用卡或行動支付，這兩間記得先準備現金。",
+        "necessary coffee roasters：有 5 則評論提醒只收現金。",
+        "Coffee Immerse 沈浸咖啡：有 4 則評論提到只收現金或轉帳。",
+        "以上付款資訊來自 Google Maps 評論，並非店家正式公告。其餘五間的付款方式未納入此次整理，建議出發前向店家確認。",
     ]),
     ("哪些店有自家烘焙或手沖？", [
-        "自家烘焙：Riff Coffee Roasters、necessary coffee roasters、言謝咖啡 Thank U Cafe。日淬 Sun Drip Coffee 的豆子是跟鬧蟬烘豆工作室合作的。",
-        "手沖：",
+        "喜歡自家烘焙咖啡，可以先收藏這三間：",
         ("ul", [
-            "Coffee Immerse 沈浸咖啡：每天都有一支「今日手沖」。",
-            "一芯廚房 IXiN Life：店主自己手沖，有幾款豆子可以選。",
-            "周室咖啡 Cafe Perima：主打手沖。",
-            "necessary coffee roasters：自家烘豆，可選豆手沖。",
-            "Riff、言謝、日淬：Google 評論裡也有人提到手沖。",
+            "Riff Coffee Roasters",
+            "necessary coffee roasters",
+            "言謝咖啡 Thank U Cafe",
         ]),
-    ]),
-    ("哪幾天適合安排咖啡散步？／各店公休日？", [
-        "依 Google 地圖 <time datetime=\"2026-12-09\">2026-12-09</time> 的資料：",
-        ("ul", [
-            "每天營業：necessary coffee roasters、日淬 Sun Drip Coffee（WalkerLand 2024 寫日淬不定休）。",
-            "週一公休：Riff Coffee Roasters、Coffee Immerse 沈浸咖啡、周室咖啡 Cafe Perima。",
-            "週三、週四公休：言謝咖啡 Thank U Cafe。",
-            "週六、週日公休：一芯廚房 IXiN Life。",
-        ]),
-        "週一休的比較多，想一次走好幾間，避開週一會比較好排。",
+        "如果想喝手沖，沈浸咖啡每天都有一支「今日手沖」；一芯廚房由店主親自沖煮；周室咖啡主打手沖；necessary 則可以自己挑選咖啡豆。",
+        "Riff、言謝和日淬也都有客人在評論中分享手沖咖啡的經驗。其中，日淬的咖啡豆是與鬧蟬烘豆工作室合作。",
     ]),
 ]
 
