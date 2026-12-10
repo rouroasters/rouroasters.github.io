@@ -33,6 +33,7 @@
   <meta name="twitter:image:alt" content="六張犁到信義安和一帶的地圖，標出 7 間咖啡廳的位置">
 
   <link rel="preload" href="/assets/fonts/jf-openhuninn-2.1-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display&text=0123456789&display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
 
   <script type="application/ld+json">
@@ -143,200 +144,380 @@
         <p>每間店的介紹來自店家公開資料和報導。「Google 評論常提到的 3 件事」是把截至 2026-12-10 近一年內最新的 Google Maps 評論做文本分析後整理的，反映的是評論者的感受。</p>
 
         <section class="shop" aria-labelledby="shop-1">
-          <div class="shop-head">
-            <h3 id="shop-1"><span class="num">01</span><span class="dot" aria-hidden="true"> · </span>Riff Coffee Roasters</h3>
-            <p class="rating"><span class="star" aria-hidden="true">★</span> 4.9<span class="count">（200 則評論）</span></p>
-            <p class="tags"><a class="tag" href="https://www.google.com/maps/place/Riff+Coffee+Roasters/@25.0281121,121.5547718,17z/data=!3m1!4b1!4m6!3m5!1s0x3442ab0049fd3595:0xd0fb23630ce283d9!8m2!3d25.0281121!4d121.5547718!16s%2Fg%2F11yckdtyn3" rel="noopener">Google 地圖</a><a class="tag" href="https://www.instagram.com/riffcoffee.roasters/" rel="noopener">IG</a></p>
-          </div>
-          <div class="shop-grid">
-            <figure class="gmap">
-              <picture>
-              <source srcset="img/gmap-01-riff.webp" type="image/webp">
-              <img src="img/gmap-01-riff.png" width="442" height="538" loading="lazy" decoding="async"
-                   alt="Google Maps 資訊欄截圖：Riff Coffee Roasters的名稱、評分、地址和營業時間">
-            </picture>
-            </figure>
-            <div class="shop-text">
-              <p class="shop-note">自家烘焙。濾泡用的是平刀磨豆機和 Orea 濾杯。店在通化街。</p>
-              <div class="reviews">
-                <h4>Google 評論常提到的 3 件事</h4>
-                <ol>
-                  <li>空間是最多人提的：寬敞、採光好、座位隔得開，55 則裡有 22 則提到舒服、明亮或放鬆。有人說平日早上人少，下午和週末比較熱鬧，怕吵的要留意。</li>
-                  <li>店員親切（18 則提到）。寵物友善，不少人帶狗來，有評論說會準備水碗和零食。老闆放的英搖、Oasis 也有人特別提到。</li>
-                  <li>飲品和甜點都有被點名：髒髒、咖啡通寧、抹茶拿鐵、手沖，新配方 Berry Jam 有 4 則提到。甜點最常出現的是巴斯克（7 則，有焦糖味噌口味）和司康。內用低消一杯飲品。</li>
-                </ol>
+          <p class="shop-num" aria-hidden="true">01</p>
+          <div class="shop-main">
+            <h3 class="shop-name" id="shop-1"><span class="sr-only">01. </span>Riff Coffee Roasters</h3>
+            <p class="shop-rating"><span class="star" aria-hidden="true">★</span> <strong>4.9</strong> ／ Google 共 200 則評論</p>
+            <p class="shop-note">自家烘焙。濾泡用的是平刀磨豆機和 Orea 濾杯。店在通化街。</p>
+
+            <div class="shop-reviews">
+              <h4>Google 評論常提到的 3 件事</h4>
+              <ol class="shop-points">
+                <li>
+                  <span class="point-num" aria-hidden="true">01</span>
+                  <p class="point-title"><strong>空間寬敞、採光好</strong></p>
+                  <p class="point-text">座位隔得開，是最多人提到的一點。有人說平日早上人少，下午和週末比較熱鬧，怕吵的要留意。</p>
+                  <p class="point-count">55 則中 22 則提到舒服、明亮或放鬆</p>
+                </li>
+                <li>
+                  <span class="point-num" aria-hidden="true">02</span>
+                  <p class="point-title"><strong>店員親切、寵物友善</strong></p>
+                  <p class="point-text">不少人帶狗來，有評論說會準備水碗和零食。老闆放的英搖、Oasis 也有人特別提到。</p>
+                  <p class="point-count">18 則提到店員親切</p>
+                </li>
+                <li>
+                  <span class="point-num" aria-hidden="true">03</span>
+                  <p class="point-title"><strong>飲品和甜點都被點名</strong></p>
+                  <p class="point-text">髒髒、咖啡通寧、抹茶拿鐵、手沖都有人提，新配方 Berry Jam 也被提到。甜點最常出現的是巴斯克（有焦糖味噌口味）和司康。內用低消一杯飲品。</p>
+                  <p class="point-count">Berry Jam 4 則提到・巴斯克 7 則提到</p>
+                </li>
+              </ol>
+            </div>
+
+            <details class="shop-info">
+              <summary>地址與營業時間</summary>
+              <div class="shop-info-body">
+                <figure>
+                  <picture>
+                    <source srcset="img/gmap-01-riff.webp" type="image/webp">
+                    <img src="img/gmap-01-riff.png" width="442" height="538" loading="lazy" decoding="async"
+                         alt="Google Maps 資訊欄截圖：Riff Coffee Roasters的名稱、評分、地址和營業時間">
+                  </picture>
+                  <figcaption>Google Maps 資訊欄截圖・<time datetime="2026-12-09">2026-12-09</time> 查證。截圖裡的「營業中／已打烊」是擷取當下的狀態，不是即時資訊。</figcaption>
+                </figure>
               </div>
-              <p class="source">資料來源：Google Maps 資訊欄（截至 2026-12-09）；評論重點依截至 2026-12-10 近一年最新 55 則 Google Maps 評論整理。</p>
+            </details>
+
+            <ul class="shop-links">
+              <li><a class="shop-link shop-link--map" href="https://www.google.com/maps/place/Riff+Coffee+Roasters/@25.0281121,121.5547718,17z/data=!3m1!4b1!4m6!3m5!1s0x3442ab0049fd3595:0xd0fb23630ce283d9!8m2!3d25.0281121!4d121.5547718!16s%2Fg%2F11yckdtyn3" rel="noopener" aria-label="Riff Coffee Roasters 的 Google 地圖">Google 地圖<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+              <li><a class="shop-link shop-link--ig" href="https://www.instagram.com/riffcoffee.roasters/" rel="noopener" aria-label="Riff Coffee Roasters 的 Instagram">Instagram<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+            </ul>
+
+            <div class="shop-source">
+              <p>店家資訊｜Google Maps 資訊欄，截至 <time datetime="2026-12-09">2026-12-09</time> 查證</p>
+              <p>評論整理｜截至 <time datetime="2026-12-10">2026-12-10</time>・近一年最新 55 則 Google Maps 評論</p>
             </div>
           </div>
         </section>
 
         <section class="shop" aria-labelledby="shop-2">
-          <div class="shop-head">
-            <h3 id="shop-2"><span class="num">02</span><span class="dot" aria-hidden="true"> · </span>necessary coffee roasters</h3>
-            <p class="rating"><span class="star" aria-hidden="true">★</span> 4.7<span class="count">（479 則評論）</span></p>
-            <p class="tags"><a class="tag" href="https://www.google.com/maps/place/necessary+coffee+roasters/@25.0266266,121.5530801,17z/data=!3m1!4b1!4m6!3m5!1s0x3442ab00321ec1d9:0xcfdefc0743756d7d!8m2!3d25.0266266!4d121.5530801!16s%2Fg%2F11xngm9gsw" rel="noopener">Google 地圖</a><a class="tag" href="https://www.instagram.com/necessary_coffee_roasters/" rel="noopener">IG</a></p>
-          </div>
-          <div class="shop-grid">
-            <figure class="gmap">
-              <picture>
-              <source srcset="img/gmap-02-necessary.webp" type="image/webp">
-              <img src="img/gmap-02-necessary.png" width="442" height="573" loading="lazy" decoding="async"
-                   alt="Google Maps 資訊欄截圖：necessary coffee roasters的名稱、評分、地址和營業時間">
-            </picture>
-            </figure>
-            <div class="shop-text">
-              <p class="shop-note">以前在中山區，2025 年搬到通化街。豆子自己烘。</p>
-              <div class="reviews">
-                <h4>Google 評論常提到的 3 件事</h4>
-                <ol>
-                  <li>甜點最常被聊，60 則裡有 29 則提到甜點或蛋糕。常被點名的有伯爵或焙茶蛋糕捲、布丁、戚風和香蕉磅蛋糕。有幾則評論去的時候想吃的品項沒有，點餐前可以先問。</li>
-                  <li>豆子自己烘，座位區後面看得到烘豆室。可以選豆手沖，髒髒（7 則）和可樂檸咖也常被點。有幾則評論提到酸味明顯。</li>
-                  <li>室內是木質調，窗外是公園，有插座和 WiFi。座位不多，有評論整理客滿限時 1.5 小時、低消一杯，只收現金（5 則提醒）。近 8 個月有 6 則 3 星以下評論，內容是服務態度、店內規則或咖啡口味不合。</li>
-                </ol>
+          <p class="shop-num" aria-hidden="true">02</p>
+          <div class="shop-main">
+            <h3 class="shop-name" id="shop-2"><span class="sr-only">02. </span>necessary coffee roasters</h3>
+            <p class="shop-rating"><span class="star" aria-hidden="true">★</span> <strong>4.7</strong> ／ Google 共 479 則評論</p>
+            <p class="shop-note">以前在中山區，2025 年搬到通化街。豆子自己烘。</p>
+
+            <div class="shop-reviews">
+              <h4>Google 評論常提到的 3 件事</h4>
+              <ol class="shop-points">
+                <li>
+                  <span class="point-num" aria-hidden="true">01</span>
+                  <p class="point-title"><strong>甜點最常被聊</strong></p>
+                  <p class="point-text">常被點名的有伯爵或焙茶蛋糕捲、布丁、戚風和香蕉磅蛋糕。有幾則評論去的時候想吃的品項沒有，點餐前可以先問。</p>
+                  <p class="point-count">60 則中 29 則提到甜點或蛋糕</p>
+                </li>
+                <li>
+                  <span class="point-num" aria-hidden="true">02</span>
+                  <p class="point-title"><strong>自家烘豆，可選豆手沖</strong></p>
+                  <p class="point-text">座位區後面看得到烘豆室。髒髒和可樂檸咖也常被點。有幾則評論提到酸味明顯。</p>
+                  <p class="point-count">髒髒 7 則提到</p>
+                </li>
+                <li>
+                  <span class="point-num" aria-hidden="true">03</span>
+                  <p class="point-title"><strong>木質調空間，座位不多</strong></p>
+                  <p class="point-text">窗外是公園，有插座和 WiFi。有評論整理客滿限時 1.5 小時、低消一杯，只收現金。近 8 個月有 6 則 3 星以下評論，內容是服務態度、店內規則或咖啡口味不合。</p>
+                  <p class="point-count">只收現金 5 則提醒</p>
+                </li>
+              </ol>
+            </div>
+
+            <details class="shop-info">
+              <summary>地址與營業時間</summary>
+              <div class="shop-info-body">
+                <figure>
+                  <picture>
+                    <source srcset="img/gmap-02-necessary.webp" type="image/webp">
+                    <img src="img/gmap-02-necessary.png" width="442" height="573" loading="lazy" decoding="async"
+                         alt="Google Maps 資訊欄截圖：necessary coffee roasters的名稱、評分、地址和營業時間">
+                  </picture>
+                  <figcaption>Google Maps 資訊欄截圖・<time datetime="2026-12-09">2026-12-09</time> 查證。截圖裡的「營業中／已打烊」是擷取當下的狀態，不是即時資訊。</figcaption>
+                </figure>
               </div>
-              <p class="source">資料來源：Google Maps 資訊欄（截至 2026-12-09）；評論重點依截至 2026-12-10 近 8 個月最新 60 則 Google Maps 評論整理。</p>
+            </details>
+
+            <ul class="shop-links">
+              <li><a class="shop-link shop-link--map" href="https://www.google.com/maps/place/necessary+coffee+roasters/@25.0266266,121.5530801,17z/data=!3m1!4b1!4m6!3m5!1s0x3442ab00321ec1d9:0xcfdefc0743756d7d!8m2!3d25.0266266!4d121.5530801!16s%2Fg%2F11xngm9gsw" rel="noopener" aria-label="necessary coffee roasters 的 Google 地圖">Google 地圖<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+              <li><a class="shop-link shop-link--ig" href="https://www.instagram.com/necessary_coffee_roasters/" rel="noopener" aria-label="necessary coffee roasters 的 Instagram">Instagram<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+            </ul>
+
+            <div class="shop-source">
+              <p>店家資訊｜Google Maps 資訊欄，截至 <time datetime="2026-12-09">2026-12-09</time> 查證</p>
+              <p>評論整理｜截至 <time datetime="2026-12-10">2026-12-10</time>・近 8 個月最新 60 則 Google Maps 評論</p>
             </div>
           </div>
         </section>
 
         <section class="shop" aria-labelledby="shop-3">
-          <div class="shop-head">
-            <h3 id="shop-3"><span class="num">03</span><span class="dot" aria-hidden="true"> · </span>Coffee Immerse 沈浸咖啡</h3>
-            <p class="rating"><span class="star" aria-hidden="true">★</span> 4.9<span class="count">（86 則評論）</span></p>
-            <p class="tags"><a class="tag" href="https://www.google.com/maps/search/?api=1&amp;query=Coffee%20Immerse%20%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%9F%BA%E9%9A%86%E8%B7%AF%E4%BA%8C%E6%AE%B5209%E5%B7%B78%E8%99%9F1%E6%A8%93" rel="noopener">Google 地圖</a><a class="tag" href="https://www.instagram.com/coffeeimmerse/" rel="noopener">IG</a></p>
-          </div>
-          <div class="shop-grid">
-            <figure class="gmap">
-              <picture>
-              <source srcset="img/gmap-03-immerse.webp" type="image/webp">
-              <img src="img/gmap-03-immerse.png" width="442" height="573" loading="lazy" decoding="async"
-                   alt="Google Maps 資訊欄截圖：Coffee Immerse 沈浸咖啡的名稱、評分、地址和營業時間">
-            </picture>
-            </figure>
-            <div class="shop-text">
-              <p class="shop-note">2026 年 8 月開幕。每天都有一支「今日手沖」。</p>
-              <div class="reviews">
-                <h4>Google 評論常提到的 3 件事</h4>
-                <ol>
-                  <li>空間不大，白牆配木頭，窗戶大、採光好，也有人形容像無印風。位子不多、桌距近（4 則提到），有評論說旁邊有人聊天會比較吵。有一則評論寫勞動節當天要候位 90 分鐘以上。</li>
-                  <li>拿鐵被提到最多（13 則），黑糖拿鐵和康普茶咖啡（桂花烏龍基底）是比較少見的選擇。奶油厚片吐司也有人點。</li>
-                  <li>老闆熱情親切（14 則提到），有評論說老闆愛攝影，店裡擺了相機和鏡頭。只收現金或轉帳（4 則），沒有發票，有評論說店旁邊就有 7-11 的 ATM。</li>
-                </ol>
+          <p class="shop-num" aria-hidden="true">03</p>
+          <div class="shop-main">
+            <h3 class="shop-name" id="shop-3"><span class="sr-only">03. </span>Coffee Immerse 沈浸咖啡</h3>
+            <p class="shop-rating"><span class="star" aria-hidden="true">★</span> <strong>4.9</strong> ／ Google 共 86 則評論</p>
+            <p class="shop-note">2026 年 8 月開幕。每天都有一支「今日手沖」。</p>
+
+            <div class="shop-reviews">
+              <h4>Google 評論常提到的 3 件事</h4>
+              <ol class="shop-points">
+                <li>
+                  <span class="point-num" aria-hidden="true">01</span>
+                  <p class="point-title"><strong>小而明亮，位子不多</strong></p>
+                  <p class="point-text">白牆配木頭，窗戶大、採光好，也有人形容像無印風。桌距近，有評論說旁邊有人聊天會比較吵。有一則評論寫勞動節當天要候位 90 分鐘以上。</p>
+                  <p class="point-count">4 則提到位子不多、桌距近</p>
+                </li>
+                <li>
+                  <span class="point-num" aria-hidden="true">02</span>
+                  <p class="point-title"><strong>拿鐵被提到最多</strong></p>
+                  <p class="point-text">黑糖拿鐵和康普茶咖啡（桂花烏龍基底）是比較少見的選擇。奶油厚片吐司也有人點。</p>
+                  <p class="point-count">拿鐵 13 則提到</p>
+                </li>
+                <li>
+                  <span class="point-num" aria-hidden="true">03</span>
+                  <p class="point-title"><strong>老闆熱情，只收現金或轉帳</strong></p>
+                  <p class="point-text">有評論說老闆愛攝影，店裡擺了相機和鏡頭。沒有發票，有評論說店旁邊就有 7-11 的 ATM。</p>
+                  <p class="point-count">老闆熱情親切 14 則提到・只收現金或轉帳 4 則提到</p>
+                </li>
+              </ol>
+            </div>
+
+            <details class="shop-info">
+              <summary>地址與營業時間</summary>
+              <div class="shop-info-body">
+                <figure>
+                  <picture>
+                    <source srcset="img/gmap-03-immerse.webp" type="image/webp">
+                    <img src="img/gmap-03-immerse.png" width="442" height="573" loading="lazy" decoding="async"
+                         alt="Google Maps 資訊欄截圖：Coffee Immerse 沈浸咖啡的名稱、評分、地址和營業時間">
+                  </picture>
+                  <figcaption>Google Maps 資訊欄截圖・<time datetime="2026-12-09">2026-12-09</time> 查證。截圖裡的「營業中／已打烊」是擷取當下的狀態，不是即時資訊。</figcaption>
+                </figure>
               </div>
-              <p class="source">資料來源：Google Maps 資訊欄（截至 2026-12-09）；評論重點依截至 2026-12-10 近 7 個月最新 60 則 Google Maps 評論整理。</p>
+            </details>
+
+            <ul class="shop-links">
+              <li><a class="shop-link shop-link--map" href="https://www.google.com/maps/search/?api=1&amp;query=Coffee%20Immerse%20%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%9F%BA%E9%9A%86%E8%B7%AF%E4%BA%8C%E6%AE%B5209%E5%B7%B78%E8%99%9F1%E6%A8%93" rel="noopener" aria-label="Coffee Immerse 沈浸咖啡 的 Google 地圖">Google 地圖<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+              <li><a class="shop-link shop-link--ig" href="https://www.instagram.com/coffeeimmerse/" rel="noopener" aria-label="Coffee Immerse 沈浸咖啡 的 Instagram">Instagram<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+            </ul>
+
+            <div class="shop-source">
+              <p>店家資訊｜Google Maps 資訊欄，截至 <time datetime="2026-12-09">2026-12-09</time> 查證</p>
+              <p>評論整理｜截至 <time datetime="2026-12-10">2026-12-10</time>・近 7 個月最新 60 則 Google Maps 評論</p>
             </div>
           </div>
         </section>
 
         <section class="shop" aria-labelledby="shop-4">
-          <div class="shop-head">
-            <h3 id="shop-4"><span class="num">04</span><span class="dot" aria-hidden="true"> · </span>言謝咖啡 Thank U Cafe</h3>
-            <p class="rating"><span class="star" aria-hidden="true">★</span> 4.8<span class="count">（232 則評論）</span></p>
-            <p class="tags"><a class="tag" href="https://www.google.com/maps/place/%E8%A8%80%E8%AC%9D%E5%92%96%E5%95%A1Thank+U+Cafe+-+%E4%BF%A1%E7%BE%A9%E5%AE%89%E5%92%8C%E8%87%AA%E5%AE%B6%E7%83%98%E7%84%99%E5%92%96%E5%95%A1%E5%BA%97/@25.0324176,121.5535908,17z/data=!3m1!4b1!4m6!3m5!1s0x34683529f5797fff:0xc2e714c70131cd3f!8m2!3d25.0324176!4d121.5535908!16s%2Fg%2F11px14ng28" rel="noopener">Google 地圖</a><a class="tag" href="https://www.instagram.com/thank_u_cafe/" rel="noopener">IG</a></p>
-          </div>
-          <div class="shop-grid">
-            <figure class="gmap">
-              <picture>
-              <source srcset="img/gmap-04-thank-u.webp" type="image/webp">
-              <img src="img/gmap-04-thank-u.png" width="442" height="566" loading="lazy" decoding="async"
-                   alt="Google Maps 資訊欄截圖：言謝咖啡 Thank U Cafe的名稱、評分、地址和營業時間">
-            </picture>
-            </figure>
-            <div class="shop-text">
-              <p class="shop-note">自家烘焙。招牌甜點是布丁。</p>
-              <div class="reviews">
-                <h4>Google 評論常提到的 3 件事</h4>
-                <ol>
-                  <li>老闆很懂咖啡，會講解沖煮、推薦豆子，也有人買豆回家。手沖被提到的風味有哈密瓜、橘子。老闆友善，英文也很好（15 則提到老闆或店員親切）。</li>
-                  <li>「沉沒的布丁」最常被點名（5 則）。另外有重乳酪蛋糕、肉包、貝果和抹茶飲。</li>
-                  <li>店裡乾淨、偏安靜，開在文昌街家具店那一帶的巷弄。有人說天氣好坐戶外比較愜意，也有評論提到使用插座要收費。這家近一年的有字評論只有 33 則，比例僅供參考。</li>
-                </ol>
+          <p class="shop-num" aria-hidden="true">04</p>
+          <div class="shop-main">
+            <h3 class="shop-name" id="shop-4"><span class="sr-only">04. </span>言謝咖啡 Thank U Cafe</h3>
+            <p class="shop-rating"><span class="star" aria-hidden="true">★</span> <strong>4.8</strong> ／ Google 共 232 則評論</p>
+            <p class="shop-note">自家烘焙。招牌甜點是布丁。</p>
+
+            <div class="shop-reviews">
+              <h4>Google 評論常提到的 3 件事</h4>
+              <ol class="shop-points">
+                <li>
+                  <span class="point-num" aria-hidden="true">01</span>
+                  <p class="point-title"><strong>老闆很懂咖啡</strong></p>
+                  <p class="point-text">會講解沖煮、推薦豆子，也有人買豆回家。手沖被提到的風味有哈密瓜、橘子。老闆友善，英文也很好。</p>
+                  <p class="point-count">15 則提到老闆或店員親切</p>
+                </li>
+                <li>
+                  <span class="point-num" aria-hidden="true">02</span>
+                  <p class="point-title"><strong>招牌「沉沒的布丁」</strong></p>
+                  <p class="point-text">最常被點名的甜點。另外有重乳酪蛋糕、肉包、貝果和抹茶飲。</p>
+                  <p class="point-count">5 則提到</p>
+                </li>
+                <li>
+                  <span class="point-num" aria-hidden="true">03</span>
+                  <p class="point-title"><strong>乾淨、偏安靜的巷弄小店</strong></p>
+                  <p class="point-text">開在文昌街家具店那一帶的巷弄。有人說天氣好坐戶外比較愜意，也有評論提到使用插座要收費。</p>
+                  <p class="point-count">這家近一年的有字評論只有 33 則，比例僅供參考</p>
+                </li>
+              </ol>
+            </div>
+
+            <details class="shop-info">
+              <summary>地址與營業時間</summary>
+              <div class="shop-info-body">
+                <figure>
+                  <picture>
+                    <source srcset="img/gmap-04-thank-u.webp" type="image/webp">
+                    <img src="img/gmap-04-thank-u.png" width="442" height="566" loading="lazy" decoding="async"
+                         alt="Google Maps 資訊欄截圖：言謝咖啡 Thank U Cafe的名稱、評分、地址和營業時間">
+                  </picture>
+                  <figcaption>Google Maps 資訊欄截圖・<time datetime="2026-12-09">2026-12-09</time> 查證。截圖裡的「營業中／已打烊」是擷取當下的狀態，不是即時資訊。</figcaption>
+                </figure>
               </div>
-              <p class="source">資料來源：Google Maps 資訊欄（截至 2026-12-09）；評論重點依截至 2026-12-10 近一年最新 33 則 Google Maps 評論整理。</p>
+            </details>
+
+            <ul class="shop-links">
+              <li><a class="shop-link shop-link--map" href="https://www.google.com/maps/place/%E8%A8%80%E8%AC%9D%E5%92%96%E5%95%A1Thank+U+Cafe+-+%E4%BF%A1%E7%BE%A9%E5%AE%89%E5%92%8C%E8%87%AA%E5%AE%B6%E7%83%98%E7%84%99%E5%92%96%E5%95%A1%E5%BA%97/@25.0324176,121.5535908,17z/data=!3m1!4b1!4m6!3m5!1s0x34683529f5797fff:0xc2e714c70131cd3f!8m2!3d25.0324176!4d121.5535908!16s%2Fg%2F11px14ng28" rel="noopener" aria-label="言謝咖啡 Thank U Cafe 的 Google 地圖">Google 地圖<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+              <li><a class="shop-link shop-link--ig" href="https://www.instagram.com/thank_u_cafe/" rel="noopener" aria-label="言謝咖啡 Thank U Cafe 的 Instagram">Instagram<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+            </ul>
+
+            <div class="shop-source">
+              <p>店家資訊｜Google Maps 資訊欄，截至 <time datetime="2026-12-09">2026-12-09</time> 查證</p>
+              <p>評論整理｜截至 <time datetime="2026-12-10">2026-12-10</time>・近一年最新 33 則 Google Maps 評論</p>
             </div>
           </div>
         </section>
 
         <section class="shop" aria-labelledby="shop-5">
-          <div class="shop-head">
-            <h3 id="shop-5"><span class="num">05</span><span class="dot" aria-hidden="true"> · </span>一芯廚房 IXiN Life</h3>
-            <p class="rating"><span class="star" aria-hidden="true">★</span> 4.8<span class="count">（56 則評論）</span></p>
-            <p class="tags"><a class="tag" href="https://www.google.com/maps/place/%E4%B8%80%E8%8A%AF%E5%BB%9A%E6%88%BF/@25.0305735,121.550548,17z/data=!3m1!4b1!4m6!3m5!1s0x3442ab7a34034bd7:0x500ddd866cdf020!8m2!3d25.0305735!4d121.550548!16s%2Fg%2F11ft45hm2r" rel="noopener">Google 地圖</a><a class="tag" href="https://www.instagram.com/ixinlife/" rel="noopener">IG</a></p>
-          </div>
-          <div class="shop-grid">
-            <figure class="gmap">
-              <picture>
-              <source srcset="img/gmap-05-ixin.webp" type="image/webp">
-              <img src="img/gmap-05-ixin.png" width="442" height="590" loading="lazy" decoding="async"
-                   alt="Google Maps 資訊欄截圖：一芯廚房 IXiN Life的名稱、評分、地址和營業時間">
-            </picture>
-            </figure>
-            <div class="shop-text">
-              <p class="shop-note">店主自己手沖，有幾款豆子可以選。白天也有簡餐。</p>
-              <div class="reviews">
-                <h4>Google 評論近況</h4>
-                <p>近一年僅有 1 則有字評論（2 個月前），稱讚咖啡好喝、老闆親切。樣本過少，不做近期分析。過去的歷史評論（34 則，多為 2 年前）最常提到的是可麗露、預約制健康午餐和桌邊手沖。實際狀況建議出發前先確認。</p>
+          <p class="shop-num" aria-hidden="true">05</p>
+          <div class="shop-main">
+            <h3 class="shop-name" id="shop-5"><span class="sr-only">05. </span>一芯廚房 IXiN Life</h3>
+            <p class="shop-rating"><span class="star" aria-hidden="true">★</span> <strong>4.8</strong> ／ Google 共 56 則評論</p>
+            <p class="shop-note">店主自己手沖，有幾款豆子可以選。白天也有簡餐。</p>
+
+            <div class="shop-reviews shop-reviews--recent">
+              <h4>Google 評論近況</h4>
+              <p>近一年僅有 1 則有字評論（2 個月前），稱讚咖啡好喝、老闆親切。樣本過少，不做近期分析。過去的歷史評論（34 則，多為 2 年前）最常提到的是可麗露、預約制健康午餐和桌邊手沖。實際狀況建議出發前先確認。</p>
+            </div>
+
+            <details class="shop-info">
+              <summary>地址與營業時間</summary>
+              <div class="shop-info-body">
+                <figure>
+                  <picture>
+                    <source srcset="img/gmap-05-ixin.webp" type="image/webp">
+                    <img src="img/gmap-05-ixin.png" width="442" height="590" loading="lazy" decoding="async"
+                         alt="Google Maps 資訊欄截圖：一芯廚房 IXiN Life的名稱、評分、地址和營業時間">
+                  </picture>
+                  <figcaption>Google Maps 資訊欄截圖・<time datetime="2026-12-09">2026-12-09</time> 查證。截圖裡的「營業中／已打烊」是擷取當下的狀態，不是即時資訊。</figcaption>
+                </figure>
               </div>
-              <p class="source">資料來源：Google Maps 資訊欄（截至 2026-12-09）；近一年僅有 1 則有字評論，過去的歷史評論僅供參考。</p>
+            </details>
+
+            <ul class="shop-links">
+              <li><a class="shop-link shop-link--map" href="https://www.google.com/maps/place/%E4%B8%80%E8%8A%AF%E5%BB%9A%E6%88%BF/@25.0305735,121.550548,17z/data=!3m1!4b1!4m6!3m5!1s0x3442ab7a34034bd7:0x500ddd866cdf020!8m2!3d25.0305735!4d121.550548!16s%2Fg%2F11ft45hm2r" rel="noopener" aria-label="一芯廚房 IXiN Life 的 Google 地圖">Google 地圖<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+              <li><a class="shop-link shop-link--ig" href="https://www.instagram.com/ixinlife/" rel="noopener" aria-label="一芯廚房 IXiN Life 的 Instagram">Instagram<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+            </ul>
+
+            <div class="shop-source">
+              <p>店家資訊｜Google Maps 資訊欄，截至 <time datetime="2026-12-09">2026-12-09</time> 查證</p>
+              <p>評論｜近一年僅有 1 則有字評論，過去的歷史評論僅供參考</p>
             </div>
           </div>
         </section>
 
         <section class="shop" aria-labelledby="shop-6">
-          <div class="shop-head">
-            <h3 id="shop-6"><span class="num">06</span><span class="dot" aria-hidden="true"> · </span>周室咖啡 Cafe Perima</h3>
-            <p class="rating"><span class="star" aria-hidden="true">★</span> 4.9<span class="count">（84 則評論）</span></p>
-            <p class="tags"><a class="tag" href="https://www.google.com/maps/place/%E5%91%A8%E5%AE%A4%E5%92%96%E5%95%A1+Cafe+Perima/@25.0299721,121.5554292,17z/data=!3m1!4b1!4m6!3m5!1s0x3442ab2a5c474721:0x94c6829eec23c3a8!8m2!3d25.0299721!4d121.5554292!16s%2Fg%2F11zj0f2965" rel="noopener">Google 地圖</a><a class="tag" href="https://www.instagram.com/cafeperima.tw/" rel="noopener">IG</a></p>
-          </div>
-          <div class="shop-grid">
-            <figure class="gmap">
-              <picture>
-              <source srcset="img/gmap-06-perima.webp" type="image/webp">
-              <img src="img/gmap-06-perima.png" width="442" height="573" loading="lazy" decoding="async"
-                   alt="Google Maps 資訊欄截圖：周室咖啡 Cafe Perima的名稱、評分、地址和營業時間">
-            </picture>
-            </figure>
-            <div class="shop-text">
-              <p class="shop-note">開在臨江街的傳統市場裡，主打手沖。</p>
-              <div class="reviews">
-                <h4>Google 評論常提到的 3 件事</h4>
-                <ol>
-                  <li>開在臨江街傳統市場裡，16 則提到市場或夜市。很多人說一進門隔音很好、突然安靜下來，有人形容像綠洲。</li>
-                  <li>餐點最常被提到（17 則）：蛋沙拉鹽可頌、法式吐司、早餐盤。有幾則說份量偏小。飲料有香料奶茶、蘋果美式，拿鐵分台北、東京、首爾三款。也有評論覺得抹茶拿鐵偏淡。</li>
-                  <li>老闆和店員親切（10 則提到），會介紹咖啡豆。有幾則評論提到寵物友善。</li>
-                </ol>
+          <p class="shop-num" aria-hidden="true">06</p>
+          <div class="shop-main">
+            <h3 class="shop-name" id="shop-6"><span class="sr-only">06. </span>周室咖啡 Cafe Perima</h3>
+            <p class="shop-rating"><span class="star" aria-hidden="true">★</span> <strong>4.9</strong> ／ Google 共 84 則評論</p>
+            <p class="shop-note">開在臨江街的傳統市場裡，主打手沖。</p>
+
+            <div class="shop-reviews">
+              <h4>Google 評論常提到的 3 件事</h4>
+              <ol class="shop-points">
+                <li>
+                  <span class="point-num" aria-hidden="true">01</span>
+                  <p class="point-title"><strong>市場裡的安靜綠洲</strong></p>
+                  <p class="point-text">開在臨江街傳統市場裡。很多人說一進門隔音很好、突然安靜下來，有人形容像綠洲。</p>
+                  <p class="point-count">16 則提到市場或夜市</p>
+                </li>
+                <li>
+                  <span class="point-num" aria-hidden="true">02</span>
+                  <p class="point-title"><strong>餐點最常被提到</strong></p>
+                  <p class="point-text">蛋沙拉鹽可頌、法式吐司、早餐盤，有幾則說份量偏小。飲料有香料奶茶、蘋果美式，拿鐵分台北、東京、首爾三款。也有評論覺得抹茶拿鐵偏淡。</p>
+                  <p class="point-count">17 則提到餐點</p>
+                </li>
+                <li>
+                  <span class="point-num" aria-hidden="true">03</span>
+                  <p class="point-title"><strong>老闆和店員親切</strong></p>
+                  <p class="point-text">會介紹咖啡豆。有幾則評論提到寵物友善。</p>
+                  <p class="point-count">10 則提到老闆或店員親切</p>
+                </li>
+              </ol>
+            </div>
+
+            <details class="shop-info">
+              <summary>地址與營業時間</summary>
+              <div class="shop-info-body">
+                <figure>
+                  <picture>
+                    <source srcset="img/gmap-06-perima.webp" type="image/webp">
+                    <img src="img/gmap-06-perima.png" width="442" height="573" loading="lazy" decoding="async"
+                         alt="Google Maps 資訊欄截圖：周室咖啡 Cafe Perima的名稱、評分、地址和營業時間">
+                  </picture>
+                  <figcaption>Google Maps 資訊欄截圖・<time datetime="2026-12-09">2026-12-09</time> 查證。截圖裡的「營業中／已打烊」是擷取當下的狀態，不是即時資訊。</figcaption>
+                </figure>
               </div>
-              <p class="source">資料來源：Google Maps 資訊欄（截至 2026-12-09）；評論重點依截至 2026-12-10 近一年最新 40 則 Google Maps 評論整理。</p>
+            </details>
+
+            <ul class="shop-links">
+              <li><a class="shop-link shop-link--map" href="https://www.google.com/maps/place/%E5%91%A8%E5%AE%A4%E5%92%96%E5%95%A1+Cafe+Perima/@25.0299721,121.5554292,17z/data=!3m1!4b1!4m6!3m5!1s0x3442ab2a5c474721:0x94c6829eec23c3a8!8m2!3d25.0299721!4d121.5554292!16s%2Fg%2F11zj0f2965" rel="noopener" aria-label="周室咖啡 Cafe Perima 的 Google 地圖">Google 地圖<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+              <li><a class="shop-link shop-link--ig" href="https://www.instagram.com/cafeperima.tw/" rel="noopener" aria-label="周室咖啡 Cafe Perima 的 Instagram">Instagram<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+            </ul>
+
+            <div class="shop-source">
+              <p>店家資訊｜Google Maps 資訊欄，截至 <time datetime="2026-12-09">2026-12-09</time> 查證</p>
+              <p>評論整理｜截至 <time datetime="2026-12-10">2026-12-10</time>・近一年最新 40 則 Google Maps 評論</p>
             </div>
           </div>
         </section>
 
         <section class="shop" aria-labelledby="shop-7">
-          <div class="shop-head">
-            <h3 id="shop-7"><span class="num">07</span><span class="dot" aria-hidden="true"> · </span>日淬 Sun Drip Coffee</h3>
-            <p class="rating"><span class="star" aria-hidden="true">★</span> 4.8<span class="count">（170 則評論）</span></p>
-            <p class="tags"><a class="tag" href="https://www.google.com/maps/place/%E6%97%A5%E6%B7%AC+Sun+Drip+Coffee+(%E5%AE%8C%E6%95%B4%E8%8F%9C%E5%96%AE%E5%8F%AF%E9%BB%9Einstagram)/@25.0231126,121.5561911,17z/data=!3m1!4b1!4m6!3m5!1s0x3442ab74cb0c15b3:0xb4ce240cd12bc15!8m2!3d25.0231126!4d121.5561911!16s%2Fg%2F11y1r4s7tl" rel="noopener">Google 地圖</a><a class="tag" href="https://www.instagram.com/sundrip_coffee/" rel="noopener">IG</a></p>
-          </div>
-          <div class="shop-grid">
-            <figure class="gmap">
-              <picture>
-              <source srcset="img/gmap-07-sundrip.webp" type="image/webp">
-              <img src="img/gmap-07-sundrip.png" width="442" height="605" loading="lazy" decoding="async"
-                   alt="Google Maps 資訊欄截圖：日淬 Sun Drip Coffee的名稱、評分、地址和營業時間">
-            </picture>
-            </figure>
-            <div class="shop-text">
-              <p class="shop-note">店在邊間，沒有明顯的招牌，找的時候留意一下。豆子是跟鬧蟬烘豆工作室合作的。</p>
-              <div class="reviews">
-                <h4>Google 評論常提到的 3 件事</h4>
-                <ol>
-                  <li>巴斯克是招牌，34 則裡有 15 則提到，常被形容滑順、帶點流心，有人說是年度最好吃。也有人覺得沒那麼流心。</li>
-                  <li>空間安靜、座位間隔寬，有沙發區。有人整個下午在這工作，說插座和 WiFi 都穩（7 則提到工作或看書）。評論寫平日不限時，假日客滿限時 2 小時。</li>
-                  <li>飲品被點名的有海馬拉花拿鐵、西西里咖啡、桂花釀抹茶拿鐵和手沖。有 2 則 3 星以下評論，內容是店員態度和進門要先看店規。</li>
-                </ol>
+          <p class="shop-num" aria-hidden="true">07</p>
+          <div class="shop-main">
+            <h3 class="shop-name" id="shop-7"><span class="sr-only">07. </span>日淬 Sun Drip Coffee</h3>
+            <p class="shop-rating"><span class="star" aria-hidden="true">★</span> <strong>4.8</strong> ／ Google 共 170 則評論</p>
+            <p class="shop-note">店在邊間，沒有明顯的招牌，找的時候留意一下。豆子是跟鬧蟬烘豆工作室合作的。</p>
+
+            <div class="shop-reviews">
+              <h4>Google 評論常提到的 3 件事</h4>
+              <ol class="shop-points">
+                <li>
+                  <span class="point-num" aria-hidden="true">01</span>
+                  <p class="point-title"><strong>巴斯克是招牌甜點</strong></p>
+                  <p class="point-text">常被形容滑順、帶點流心，有人說是年度最好吃。也有人覺得沒那麼流心。</p>
+                  <p class="point-count">34 則中 15 則提到</p>
+                </li>
+                <li>
+                  <span class="point-num" aria-hidden="true">02</span>
+                  <p class="point-title"><strong>安靜好工作，有沙發區</strong></p>
+                  <p class="point-text">座位間隔寬。有人整個下午在這工作，說插座和 WiFi 都穩。評論寫平日不限時，假日客滿限時 2 小時。</p>
+                  <p class="point-count">7 則提到工作或看書</p>
+                </li>
+                <li>
+                  <span class="point-num" aria-hidden="true">03</span>
+                  <p class="point-title"><strong>特色飲品與手沖</strong></p>
+                  <p class="point-text">被點名的有海馬拉花拿鐵、西西里咖啡、桂花釀抹茶拿鐵和手沖。有 2 則 3 星以下評論，內容是店員態度和進門要先看店規。</p>
+                </li>
+              </ol>
+            </div>
+
+            <details class="shop-info">
+              <summary>地址與營業時間</summary>
+              <div class="shop-info-body">
+                <figure>
+                  <picture>
+                    <source srcset="img/gmap-07-sundrip.webp" type="image/webp">
+                    <img src="img/gmap-07-sundrip.png" width="442" height="605" loading="lazy" decoding="async"
+                         alt="Google Maps 資訊欄截圖：日淬 Sun Drip Coffee的名稱、評分、地址和營業時間">
+                  </picture>
+                  <figcaption>Google Maps 資訊欄截圖・<time datetime="2026-12-09">2026-12-09</time> 查證。截圖裡的「營業中／已打烊」是擷取當下的狀態，不是即時資訊。</figcaption>
+                </figure>
               </div>
-              <p class="source">資料來源：Google Maps 資訊欄（截至 2026-12-09）；評論重點依截至 2026-12-10 近一年最新 34 則 Google Maps 評論整理。</p>
+            </details>
+
+            <ul class="shop-links">
+              <li><a class="shop-link shop-link--map" href="https://www.google.com/maps/place/%E6%97%A5%E6%B7%AC+Sun+Drip+Coffee+(%E5%AE%8C%E6%95%B4%E8%8F%9C%E5%96%AE%E5%8F%AF%E9%BB%9Einstagram)/@25.0231126,121.5561911,17z/data=!3m1!4b1!4m6!3m5!1s0x3442ab74cb0c15b3:0xb4ce240cd12bc15!8m2!3d25.0231126!4d121.5561911!16s%2Fg%2F11y1r4s7tl" rel="noopener" aria-label="日淬 Sun Drip Coffee 的 Google 地圖">Google 地圖<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+              <li><a class="shop-link shop-link--ig" href="https://www.instagram.com/sundrip_coffee/" rel="noopener" aria-label="日淬 Sun Drip Coffee 的 Instagram">Instagram<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+            </ul>
+
+            <div class="shop-source">
+              <p>店家資訊｜Google Maps 資訊欄，截至 <time datetime="2026-12-09">2026-12-09</time> 查證</p>
+              <p>評論整理｜截至 <time datetime="2026-12-10">2026-12-10</time>・近一年最新 34 則 Google Maps 評論</p>
             </div>
           </div>
         </section>
