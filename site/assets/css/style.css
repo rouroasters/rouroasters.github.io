@@ -77,9 +77,11 @@ a:focus-visible, button:focus-visible {
   display: flex; align-items: center; justify-content: space-between;
   gap: 1rem; padding-top: 1rem; padding-bottom: 1rem;
 }
-.brand {
-  font-size: 1.25rem; color: var(--orange); text-decoration: none; letter-spacing: 0.04em;
-}
+.site-header .wrap { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.brand { display: inline-block; line-height: 0; text-decoration: none; }
+/* logo 原檔 191×150（約 3 倍清晰度），顯示高度約 52px，透明背景直接放在米白底上 */
+.brand img { display: block; height: 3.25rem; width: auto; }
+.brand:focus-visible { outline-offset: 4px; }
 .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.25rem; }
 .site-nav a { color: var(--ink); text-decoration: none; padding: 0.25rem 0; }
 .site-nav a:hover, .site-nav a[aria-current="page"] {
@@ -109,11 +111,6 @@ p { margin: 0 0 1rem; }
 .hero { padding: 1.5rem 0 1rem; }
 .hero h1 { font-size: 1.9rem; }
 .hero .lead { font-size: 1.15rem; max-width: var(--measure); }
-.hero-note {
-  display: inline-block; margin-top: 0.5rem; padding: 0.35rem 0.9rem;
-  border: 1px solid var(--blue-gray); border-radius: 999px; color: var(--blue-gray-dark);
-  font-size: 0.9rem;
-}
 
 .section-title { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 .section-title a { font-size: 0.95rem; }
@@ -174,6 +171,26 @@ figcaption { font-size: 0.85rem; color: var(--blue-gray-dark); margin-top: 0.5re
   width: 1.8rem; height: 1.8rem; border-radius: 50%;
   background: var(--orange); color: #fff; font-size: 0.95rem; line-height: 1;
 }
+/* 每家店：手機上下排（截圖在上），桌機左圖右文 */
+.shop-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem 2rem; align-items: start; }
+.shop-grid .gmap { margin: 0.75rem 0 0; }
+.gmap img { width: 100%; max-width: 27.6rem; height: auto; background: #fff; }
+.shop-text > :first-child { margin-top: 0.75rem; }
+.reviews { margin-top: 1rem; padding: 0.8rem 1rem; background: var(--cream-deep); border-radius: var(--radius); }
+.reviews h4 { margin: 0 0 0.4rem; font-size: 1rem; font-weight: 400; color: var(--blue-gray-dark); }
+.reviews ol { margin: 0; padding-left: 1.3rem; }
+.reviews li { margin-bottom: 0.35rem; }
+.reviews .meta { margin: 0.5rem 0 0; font-size: 0.85rem; }
+
+@media (min-width: 56rem) {
+  /* 桌機：文章區放寬，文字段落維持舒服的行寬，只有每家店的區塊用左圖右文 */
+  .article { max-width: none; margin: 0; }
+  .article > :not(.shop) { max-width: var(--measure); }
+  .shop-grid { grid-template-columns: 24rem minmax(0, 1fr); }
+  .shop-grid .gmap { margin-top: 0.5rem; }
+  .shop-text > :first-child { margin-top: 0.5rem; }
+}
+
 .facts { margin: 0.5rem 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.15rem 0.9rem; font-size: 0.95rem; }
 .facts dt { color: var(--blue-gray-dark); }
 .facts dd { margin: 0; }
@@ -210,8 +227,16 @@ td.closed { color: var(--orange-dark); white-space: nowrap; }
   font-size: 0.9rem;
   color: var(--ink-soft);
 }
-.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 0.75rem; }
 .site-footer a { color: var(--ink); }
+.site-footer p { margin: 0; }
+.social-links { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.25rem; }
+.social-links a {
+  display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; /* 觸控範圍 44px */
+  border-radius: 50%; color: var(--ink-soft);
+}
+.social-links a:hover { color: var(--orange-dark); background: var(--cream-deep); }
+.social-links svg { display: block; }
 
 @media (min-width: 48rem) {
   body { font-size: 1.125rem; }
