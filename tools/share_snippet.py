@@ -1,5 +1,7 @@
 # 產生「分享這篇文章」區塊的 HTML（底部完整版 / 頂部精簡版），方便之後每篇文章都放。
-# 用法：python3 tools/share_snippet.py --title "標題" --url "https://rouroasters.github.io/blog/slug/"
+# 用法：python3 tools/share_snippet.py --title "標題" --url "https://rouroasters.github.io/blog/slug/" [--story-image ./story-share.jpg] [--ig-post-url https://www.instagram.com/p/xxxx/]
+# --story-image：該文章的 9:16 限動分享圖（相對文章頁的路徑）。
+# --ig-post-url：這篇文章對應的 @rouroasters IG 貼文網址；有填時 IG 按鈕變成外連「IG 轉發限動」，留空時走限動圖分享／Modal。
 import argparse, html, json, re, urllib.parse
 from pathlib import Path
 
@@ -15,7 +17,7 @@ LINK = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focus
 MORE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>'
 Q = lambda s: urllib.parse.quote(s, safe='')
 
-def block(title, url, compact=False, pad='        '):
+def block(title, url, compact=False, pad='        ', story_image=None, ig_post_url=''):
     line = 'https://line.me/R/share?text=' + Q(f'{title}\n{url}\nvia @rouroasters')
     threads = 'https://www.threads.net/intent/post?text=' + Q(f'{title}\n@rouroasters\n{url}')
     fb = 'https://www.facebook.com/sharer/sharer.php?u=' + Q(url)
@@ -24,17 +26,22 @@ def block(title, url, compact=False, pad='        '):
     aria = 'aria-labelledby="share-top-title"' if compact else 'aria-labelledby="share-title"'
     tag = 'div' if compact else 'section'
     attrs = f'data-share-title="{html.escape(title, quote=True)}" data-share-url="{html.escape(url, quote=True)}"'
+    if story_image:
+        attrs += f' data-story-image="{html.escape(story_image, quote=True)}"'
+    attrs += f' data-ig-post-url="{html.escape(ig_post_url, quote=True)}"'
     items = [
         f'<a class="share-btn" href="{line}" target="_blank" rel="noopener" data-share="line">{LINE}<span>LINE</span></a>',
         f'<a class="share-btn" href="{threads}" target="_blank" rel="noopener" data-share="threads">{footer_icon("threads")}<span>Threads</span></a>',
         f'<a class="share-btn" href="{fb}" target="_blank" rel="noopener" data-share="facebook">{footer_icon("facebook")}<span>Facebook</span></a>',
-        f'<button class="share-btn" type="button" data-share="ig" hidden>{footer_icon("instagram")}<span class="share-label">IG 複製分享</span></button>',
+        (f'<a class="share-btn" href="{html.escape(ig_post_url, quote=True)}" target="_blank" rel="noopener" data-share="ig-post">{footer_icon("instagram")}<span>IG 轉發限動</span></a>'
+         if ig_post_url else
+         f'<button class="share-btn" type="button" data-share="ig" hidden>{footer_icon("instagram")}<span class="share-label">IG 限動分享</span></button>'),
         f'<button class="share-btn" type="button" data-share="copy" hidden>{LINK}<span class="share-label">複製連結</span></button>',
         f'<button class="share-btn" type="button" data-share="native" hidden>{MORE}<span>更多分享</span></button>',
     ]
     lis = f'\n{pad}    '.join(f'<li>{i}</li>' for i in items)
     hint = (f'\n{pad}  <p class="share-hint">分享時會附上 <span class="nowrap">@rouroasters</span>，歡迎 tag 我們。</p>'
-            f'\n{pad}  <p class="share-ig-note">「IG 複製分享」會複製標題、連結和 <span class="nowrap">@rouroasters</span>，可以直接貼到 IG 限動或貼文。</p>'
+            f'\n{pad}  <p class="share-ig-note">「IG 限動分享」會準備一張 9:16 限動圖，並複製標題、連結和 <span class="nowrap">@rouroasters</span>，可以直接貼到 IG 限動或貼文。</p>'
             f'\n{pad}  <p class="share-fallback" hidden>無法自動複製，請手動複製這個連結：<a href="{url}">{url}</a></p>') if not compact else ''
     status = f'\n{pad}  <p class="share-status" role="status" aria-live="polite"></p>' if not compact else f'\n{pad}  <p class="share-status visually-hidden" role="status" aria-live="polite"></p>'
     return (f'{pad}<{tag} class="{cls}" {attrs} {aria}>{label}\n'
@@ -44,4 +51,5 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--title', required=True); ap.add_argument('--url', required=True)
     ap.add_argument('--compact', action='store_true')
-    a = ap.parse_args(); print(block(a.title, a.url, a.compact))
+    ap.add_argument('--story-image'); ap.add_argument('--ig-post-url', default='')
+    a = ap.parse_args(); print(block(a.title, a.url, a.compact, story_image=a.story_image, ig_post_url=a.ig_post_url))
