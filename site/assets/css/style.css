@@ -899,3 +899,18 @@ html.story-modal-open { overflow: hidden; }
 .closing-line { margin: 2.5rem 0 0; }
 .shop .shop-rating { margin: 0.35rem 0 0; }
 .shop .shop-rating + .ig-embed-wrap--shop { margin-top: 1rem; }
+
+/* ==========================================================================
+   文章重點：粗黑體（2026-12-25）
+   粉圓子集只有 400，原本 <strong> 看起來和內文一樣。
+   重點改用系統黑體的 700 粗體＋深黑 #111111，手機上掃讀也能一眼看到。
+   延伸閱讀卡片與店家評分維持原本樣式。
+   ========================================================================== */
+.article :is(p, li, td, th, dd, figcaption, summary) :is(strong, b),
+.article .answer :is(strong, b),
+.article .faq-body :is(strong, b) {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC",
+               "Microsoft JhengHei", "Heiti TC", sans-serif;
+  font-weight: 700;
+  color: #111111;
+}
