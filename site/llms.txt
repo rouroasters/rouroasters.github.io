@@ -1,0 +1,27 @@
+# ROU Roasters
+
+> ROU Roasters 是來自台灣的精品咖啡品牌，以繁體中文分享有查證來源的咖啡科學、沖煮方法與台灣咖啡廳指南。每篇文章都標註發布日期與資料來源。
+
+ROU Roasters 官網：https://rouroasters.github.io/
+
+## 品牌與主頁
+
+- [ROU Roasters 首頁](https://rouroasters.github.io/): 從一杯咖啡，找到喜歡的日常。咖啡知識文章與台灣各地咖啡廳整理的入口。
+- [關於 ROU Roasters](https://rouroasters.github.io/about/): 品牌介紹。ROU Roasters 是來自台灣的精品咖啡品牌，分享咖啡知識，也整理台灣各地的咖啡廳。
+- [文章列表](https://rouroasters.github.io/blog/): ROU Roasters 全部文章的列表，包含咖啡知識與台灣咖啡廳整理。
+- [Sitemap](https://rouroasters.github.io/sitemap.xml): 全站頁面的 XML 網站地圖。
+
+## 咖啡知識與指南文章
+
+- [咖啡廳有點吵，為什麼反而比較有靈感？](https://rouroasters.github.io/blog/cafe-noise-creativity/): 整理咖啡廳環境音與創意表現的研究。做創意題目時，70 分貝的中等音量比 50 分貝好，85 分貝反而變差，但後來的研究結果不一。
+- [拿鐵拉花有差嗎？研究比較有拉花和沒拉花](https://rouroasters.github.io/blog/latte-art-value/): 英國咖啡店研究比較同款拿鐵有拉花和沒拉花的差別，整理可能原因、拉花形狀的影響與研究限制。
+- [濃縮咖啡跟手沖、美式咖啡，哪一杯咖啡因比較多？](https://rouroasters.github.io/blog/espresso-vs-drip-caffeine/): 比較濃縮、雙份濃縮、手沖與超商中杯美式的咖啡因含量，說明濃度與一杯總量的差別。
+- [手沖水溫幾度最好？淺焙深焙一樣嗎？](https://rouroasters.github.io/blog/pour-over-water-temperature/): 手沖水溫常見建議是 88–92°C，整理淺焙深焙怎麼選水溫、太酸太苦怎麼調，以及相關研究。
+- [杯口太大，濾掛掛不住？2 個免工具解法＋5 款濾掛咖啡支架比較](https://rouroasters.github.io/blog/drip-bag-wide-mug-stands/): 大馬克杯、保溫杯掛不住濾掛咖啡時的兩個免工具沖泡方法，並比較台灣買得到的五款濾掛支架。
+- [台北咖啡散步｜六張犁到信義安和，7 間想私藏的咖啡廳](https://rouroasters.github.io/blog/taipei-liuzhangli-xinyi-anhe-cafe-map/): 沿著台北六張犁到信義安和的咖啡廳散步指南，從自家烘焙的咖啡小店到藏在傳統市場裡的手沖咖啡廳。
+
+## 社群頻道
+
+- [Instagram @rouroasters](https://www.instagram.com/rouroasters/): ROU Roasters 的 Instagram，發布咖啡知識 Reels 與貼文。
+- [Facebook 粉專](https://www.facebook.com/profile.php?id=61597320273396): ROU Roasters 的 Facebook 粉專。
+- [Threads @rouroasters](https://www.threads.com/@rouroasters): ROU Roasters 的 Threads 帳號。
