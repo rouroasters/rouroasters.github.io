@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>咖啡廳分貝計｜測測你的咖啡廳是不是靈感黃金區｜ROU Roasters</title>
+  <meta name="description" content="用手機或電腦瀏覽器，即時估算所在咖啡廳的環境音量，看看是不是接近 70 分貝的靈感黃金區。聲音只在裝置本地計算，不錄音、不上傳。">
+  <link rel="canonical" href="https://rouroasters.github.io/tools/cafe-decibel/">
+  <meta name="author" content="ROU Roasters">
+  <meta name="theme-color" content="#FBF5EA">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ROU Roasters">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="咖啡廳分貝計｜這間咖啡廳，是靈感黃金區嗎？">
+  <meta property="og:description" content="打開麥克風測 10 秒，看看這間咖啡廳的環境音落在哪一段。聲音只在你的裝置本地計算，不錄音、不上傳。">
+  <meta property="og:url" content="https://rouroasters.github.io/tools/cafe-decibel/">
+  <meta property="og:image" content="https://rouroasters.github.io/blog/cafe-noise-creativity/cover.jpg">
+  <meta property="og:image:alt" content="手繪插畫：三欄比較 50 分貝太安靜、70 分貝咖啡廳、85 分貝的高音量">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="咖啡廳分貝計｜這間咖啡廳，是靈感黃金區嗎？">
+  <meta name="twitter:description" content="打開麥克風測 10 秒，看看這間咖啡廳的環境音落在哪一段。聲音只在你的裝置本地計算，不錄音、不上傳。">
+  <meta name="twitter:image" content="https://rouroasters.github.io/blog/cafe-noise-creativity/cover.jpg">
+
+  <link rel="preload" href="/assets/fonts/jf-openhuninn-2.1-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ROU Roasters 咖啡廳分貝計",
+    "description": "用瀏覽器麥克風即時估算咖啡廳環境音量的免費網頁工具，聲音只在裝置本地計算。",
+    "url": "https://rouroasters.github.io/tools/cafe-decibel/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "zh-Hant-TW",
+    "isAccessibleForFree": true,
+    "publisher": { "@type": "Organization", "name": "ROU Roasters", "url": "https://rouroasters.github.io/" }
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-C0YC6F0JLG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-C0YC6F0JLG');
+  </script>
+
+  <style>
+    .db-page { max-width: 30rem; margin: 0 auto; }
+    .db-page h1 { text-align: center; }
+    .db-lead { text-align: center; color: var(--ink-soft); font-size: 1rem; margin-bottom: 1.25rem; }
+    .db-meter {
+      background: #FFFCF6; border: 1px solid var(--line); border-radius: 22px;
+      padding: 1.1rem 1rem 1.25rem; text-align: center;
+      box-shadow: 0 6px 24px rgba(58, 51, 48, 0.05);
+    }
+    .db-gauge { position: relative; width: 100%; max-width: 19rem; margin: 0 auto; }
+    .db-gauge svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .db-track { fill: none; stroke: var(--cream-deep); stroke-width: 14; stroke-linecap: round; }
+    .db-zone { fill: none; stroke-width: 14; opacity: 0.55; }
+    .db-zone--quiet { stroke: var(--blue-gray); }
+    .db-zone--good { stroke: #C9A35B; }
+    .db-zone--gold { stroke: var(--orange); opacity: 0.95; }
+    .db-zone--loud { stroke: #C4472E; }
+    .db-needle { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; transition: transform 0.18s linear; }
+    .db-hub { fill: var(--ink); }
+    .db-tick { font-size: 11px; fill: var(--ink-soft); font-family: var(--font); }
+    .db-readout { margin-top: 0.1rem; position: relative; }
+    .db-number { font-size: 4.2rem; line-height: 1; color: var(--ink); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+    .db-unit { display: block; font-size: 0.9rem; color: var(--ink-soft); margin-top: 0.2rem; }
+    .db-status { margin: 1.1rem 0 0; border-radius: 16px; padding: 0.85rem 1rem; background: var(--cream-deep); transition: background 0.25s; }
+    .db-status strong { display: block; font-weight: 400; font-size: 1.25rem; color: var(--ink); }
+    .db-status span { display: block; font-size: 0.93rem; color: var(--ink-soft); line-height: 1.65; margin-top: 0.15rem; }
+    .db-status[data-zone="quiet"] { background: #E8EDF3; }
+    .db-status[data-zone="good"] { background: #F6E7C8; }
+    .db-status[data-zone="gold"] { background: #F8DCCB; box-shadow: inset 0 0 0 2px var(--orange); }
+    .db-status[data-zone="loud"] { background: #F4D9CF; }
+    .db-status[data-zone="veryloud"] { background: #EFC3B4; box-shadow: inset 0 0 0 2px #C4472E; }
+
+    .db-scale { display: flex; gap: 3px; margin: 1rem 0 0.35rem; height: 10px; }
+    .db-scale i { display: block; border-radius: 5px; opacity: 0.45; transition: opacity 0.2s, transform 0.2s; }
+    .db-scale i.on { opacity: 1; transform: scaleY(1.35); }
+    .db-scale .s1 { flex: 25; background: var(--blue-gray); }
+    .db-scale .s2 { flex: 10; background: #C9A35B; }
+    .db-scale .s3 { flex: 7; background: var(--orange); }
+    .db-scale .s4 { flex: 3; background: #C9A35B; }
+    .db-scale .s5 { flex: 25; background: #C4472E; }
+    .db-scale-labels { position: relative; height: 1.3rem; font-size: 0.75rem; color: var(--ink-soft); }
+    .db-scale-labels span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+    .db-scale-labels .l30 { left: 0; transform: none; }
+    .db-scale-labels .lgold { left: 55%; color: var(--orange-dark); }
+    .db-scale-labels .l100 { right: 0; }
+
+    .db-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 1.1rem; }
+    .db-btn {
+      font: inherit; font-size: 1rem; line-height: 1.3; cursor: pointer;
+      border-radius: 999px; padding: 0.8rem 0.6rem; border: 1.5px solid var(--ink);
+      background: var(--ink); color: var(--cream); min-height: 3rem;
+    }
+    .db-btn--ghost { background: transparent; color: var(--ink); }
+    .db-btn:disabled { opacity: 0.45; cursor: default; }
+    .db-btn:hover:not(:disabled) { filter: brightness(1.08); }
+
+    .db-privacy { font-size: 0.88rem; color: var(--ink-soft); text-align: center; margin: 0.9rem 0 0; line-height: 1.7; }
+    .db-privacy strong { color: var(--ink); font-weight: 400; }
+
+    .db-error {
+      margin-top: 1rem; border: 1px dashed var(--orange); border-radius: var(--radius);
+      padding: 0.85rem 1rem; font-size: 0.95rem; text-align: left; background: #FFF8F2;
+    }
+    .db-error p { margin: 0 0 0.4rem; }
+    .db-error p:last-child { margin: 0; }
+
+    .db-result {
+      margin-top: 1.25rem; border: 1.5px solid var(--ink); border-radius: 22px;
+      padding: 1.2rem 1.1rem; text-align: center; background: #FFFCF6;
+    }
+    .db-result .eyebrow { font-size: 0.85rem; color: var(--blue-gray-dark); margin: 0; letter-spacing: 0.08em; }
+    .db-result .avg { font-size: 3.4rem; line-height: 1.1; margin: 0.2rem 0 0; font-variant-numeric: tabular-nums; }
+    .db-result .avg small { font-size: 1rem; color: var(--ink-soft); margin-left: 0.2rem; }
+    .db-result .verdict { font-size: 1.3rem; margin: 0.5rem 0 0.2rem; }
+    .db-result .comment { color: var(--ink-soft); font-size: 0.95rem; margin: 0 0 1rem; }
+    .db-result .db-btn { width: 100%; }
+    .db-copy-status { font-size: 0.88rem; color: var(--ink-soft); min-height: 1.5em; margin: 0.5rem 0 0; }
+
+    .db-calib { margin-top: 1.25rem; border-top: 1px dashed var(--line); padding-top: 0.6rem; }
+    .db-calib summary { cursor: pointer; color: var(--ink-soft); font-size: 0.92rem; padding: 0.3rem 0; }
+    .db-calib-body { padding: 0.5rem 0 0.25rem; }
+    .db-calib label { display: flex; justify-content: space-between; font-size: 0.92rem; }
+    .db-calib input[type="range"] { width: 100%; accent-color: var(--orange); }
+    .db-calib p { font-size: 0.85rem; color: var(--ink-soft); margin: 0.3rem 0 0; }
+    .db-reset { font: inherit; font-size: 0.85rem; background: none; border: none; color: var(--orange-dark); text-decoration: underline; cursor: pointer; padding: 0; }
+
+    .db-zones { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; gap: 0.6rem; }
+    .db-zones li { display: grid; grid-template-columns: 6.2rem 1fr; gap: 0.6rem; align-items: baseline; border-bottom: 1px dashed var(--line); padding-bottom: 0.55rem; font-size: 0.95rem; }
+    .db-zones b { font-weight: 400; }
+    .db-dot { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-right: 0.35rem; vertical-align: 0.05em; }
+
+    .db-links { display: grid; gap: 0.75rem; margin-top: 0.75rem; }
+    .db-link-card {
+      display: block; text-decoration: none; color: var(--ink);
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1rem; background: #FFFCF6;
+    }
+    .db-link-card:hover { border-color: var(--orange); color: var(--ink); }
+    .db-link-card strong { display: block; font-weight: 400; color: var(--orange-dark); }
+    .db-link-card span { display: block; font-size: 0.92rem; color: var(--ink-soft); margin-top: 0.15rem; }
+    .db-note { font-size: 0.9rem; }
+    [hidden] { display: none !important; }
+    @media (max-width: 24rem) {
+      .db-number { font-size: 3.6rem; }
+      .db-actions { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .db-needle, .db-status, .db-scale i { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/img/rou-logo.png" alt="ROU Roasters" width="191" height="150"></a>
+      <nav class="site-nav" aria-label="主選單">
+        <ul>
+          <li><a href="/blog/">文章</a></li>
+          <li><a href="/about/">關於</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="db-page">
+        <nav class="breadcrumb" aria-label="麵包屑">
+          <ol>
+            <li><a href="/">首頁</a></li>
+            <li aria-current="page">咖啡廳分貝計</li>
+          </ol>
+        </nav>
+
+        <h1>咖啡廳分貝計</h1>
+        <p class="db-lead">這間咖啡廳，是靈感黃金區嗎？<br>打開麥克風，看看環境音落在哪一段。</p>
+
+        <section class="db-meter" aria-labelledby="db-live-label">
+          <div class="db-gauge" aria-hidden="true">
+            <svg viewBox="0 0 300 166">
+              <path class="db-track" d="M 30 150 A 120 120 0 0 1 270 150"></path>
+              <path class="db-zone db-zone--quiet" d="M 30 150 A 120 120 0 0 1 270 150" pathLength="100" stroke-dasharray="35.7 100" stroke-dashoffset="0"></path>
+              <path class="db-zone db-zone--good" d="M 30 150 A 120 120 0 0 1 270 150" pathLength="100" stroke-dasharray="14.3 100" stroke-dashoffset="-35.7"></path>
+              <path class="db-zone db-zone--gold" d="M 30 150 A 120 120 0 0 1 270 150" pathLength="100" stroke-dasharray="10 100" stroke-dashoffset="-50"></path>
+              <path class="db-zone db-zone--good" d="M 30 150 A 120 120 0 0 1 270 150" pathLength="100" stroke-dasharray="4.3 100" stroke-dashoffset="-60"></path>
+              <path class="db-zone db-zone--loud" d="M 30 150 A 120 120 0 0 1 270 150" pathLength="100" stroke-dasharray="35.7 100" stroke-dashoffset="-64.3"></path>
+              <line id="db-needle" class="db-needle" x1="150" y1="126" x2="150" y2="44" transform="rotate(-90 150 150)"></line>
+              <circle class="db-hub" cx="150" cy="150" r="6"></circle>
+              <text class="db-tick" x="22" y="170" text-anchor="middle">30</text>
+              <text class="db-tick" x="278" y="170" text-anchor="middle">100</text>
+              <text class="db-tick" x="150" y="18" text-anchor="middle">65</text>
+            </svg>
+          </div>
+          <div class="db-readout">
+            <div class="db-number" id="db-number">--</div>
+            <span class="db-unit" id="db-live-label">估算分貝（dB）</span>
+          </div>
+
+          <div class="db-scale" aria-hidden="true">
+            <i class="s1" data-seg="quiet"></i><i class="s2" data-seg="good"></i><i class="s3" data-seg="gold"></i><i class="s4" data-seg="good2"></i><i class="s5" data-seg="loud"></i>
+          </div>
+          <div class="db-scale-labels" aria-hidden="true"><span class="l30">偏安靜</span><span class="lgold">65–72 黃金區</span><span class="l100">太吵</span></div>
+
+          <div class="db-status" id="db-status" data-zone="idle" role="status" aria-live="polite">
+            <strong id="db-status-title">準備好了嗎？</strong>
+            <span id="db-status-text">按下「開始測量」，允許使用麥克風後就會開始估算。</span>
+          </div>
+
+          <div class="db-actions">
+            <button class="db-btn" type="button" id="db-toggle">開始測量</button>
+            <button class="db-btn db-btn--ghost" type="button" id="db-avg">測 10 秒平均</button>
+          </div>
+
+          <div class="db-error" id="db-error" hidden>
+            <p id="db-error-main"><strong>無法開啟麥克風。</strong></p>
+            <p>若無法開啟麥克風，請點右上角選單選擇「在 Safari / Chrome 開啟」，並允許使用麥克風後再試一次。</p>
+          </div>
+
+          <p class="db-privacy"><strong>所有聲音只在你的手機或電腦本地即時計算，不錄音、不上傳。</strong></p>
+        </section>
+
+        <section class="db-result" id="db-result" hidden aria-labelledby="db-result-title">
+          <p class="eyebrow" id="db-result-title">這間咖啡廳測驗結果</p>
+          <p class="avg"><span id="db-result-avg">--</span><small>dB（10 秒平均）</small></p>
+          <p class="verdict" id="db-result-verdict"></p>
+          <p class="comment" id="db-result-comment"></p>
+          <button class="db-btn" type="button" id="db-copy">複製網址分享給朋友</button>
+          <p class="db-copy-status" id="db-copy-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <details class="db-calib">
+          <summary>有分貝計或 Apple Watch？微調校正</summary>
+          <div class="db-calib-body">
+            <label for="db-offset"><span>微調偏移</span><span id="db-offset-val">0 dB</span></label>
+            <input type="range" id="db-offset" min="-15" max="15" step="1" value="0">
+            <p>把這裡的讀數和手邊的分貝計或 Apple Watch「噪音」讀數對齊即可，設定會記在這台裝置上。<button class="db-reset" type="button" id="db-reset">回到 0</button></p>
+          </div>
+        </details>
+
+        <h2>三段怎麼看？</h2>
+        <ul class="db-zones">
+          <li><b><i class="db-dot" style="background:var(--blue-gray)"></i>55 dB 以下</b><span><b>偏安靜</b>：像圖書館或深夜書房，適合深度專注，但創意聯想容易卡住。</span></li>
+          <li><b><i class="db-dot" style="background:var(--orange)"></i>55–75 dB</b><span><b>靈感剛剛好</b>：像人聲與杯盤混成的咖啡廳背景音。其中 <b>65–72 dB</b> 是接近研究中 70 分貝的黃金區。</span></li>
+          <li><b><i class="db-dot" style="background:#C4472E"></i>75 dB 以上</b><span><b>有點太吵了</b>：容易分心，講話要刻意提高音量。80 dB 以上更明顯。</span></li>
+        </ul>
+
+        <h2>使用前知道</h2>
+        <div class="note db-note">
+          <p>每支手機麥克風靈敏度不同，數值為環境氛圍參考估算，非專業校正分貝儀。</p>
+          <p>測量時請把手機放在桌上、不要遮住麥克風，也不要對著手機說話，讀數會比較接近整間店的背景音。</p>
+        </div>
+
+        <h2>為什麼是 70 分貝？</h2>
+        <div class="db-links">
+          <a class="db-link-card" href="/blog/cafe-noise-creativity/">
+            <strong>咖啡廳有點吵，為什麼反而比較有靈感？</strong>
+            <span>Mehta、Zhu 與 Cheema（2012）的研究解讀：70 分貝的中等音量，做創意題目時比 50 分貝好。</span>
+          </a>
+          <a class="db-link-card" href="https://www.instagram.com/rouroasters/" target="_blank" rel="me noopener">
+            <strong>IG @rouroasters</strong>
+            <span>更多咖啡知識與咖啡廳靈感，歡迎追蹤。</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span>2026</span> ROU Roasters</p>
+      <ul class="social-links" aria-label="ROU Roasters 官方社群">
+        <li><a href="https://www.instagram.com/rouroasters/" target="_blank" rel="me noopener" aria-label="Instagram @rouroasters" title="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61597320273396" target="_blank" rel="me noopener" aria-label="Facebook 粉絲專頁 ROU Roasters" title="Facebook"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></li>
+        <li><a href="https://www.threads.com/@rouroasters" target="_blank" rel="me noopener" aria-label="Threads @rouroasters" title="Threads"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a></li>
+      </ul>
+    </div>
+  </footer>
+  <button class="back-to-top" type="button" aria-label="回到頂端" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 15 7-7 7 7"/></svg></button>
+  <script>
+  (function () {
+    "use strict";
+    // 基準偏移：dBFS + OFFSET ≈ 估算 dB。安靜室內（RMS 約 0.001–0.003）大約落在 35–45 dB。
+    var OFFSET = 95;
+    var MIN_DB = 30, MAX_DB = 100;
+    var AVG_SECONDS = 10;
+    var SHARE_URL = "https://rouroasters.github.io/tools/cafe-decibel/";
+    var STORE_KEY = "rou-db-offset";
+
+    var $ = function (id) { return document.getElementById(id); };
+    var elNumber = $("db-number"), elNeedle = $("db-needle"), elStatus = $("db-status");
+    var elTitle = $("db-status-title"), elText = $("db-status-text");
+    var btnToggle = $("db-toggle"), btnAvg = $("db-avg");
+    var elError = $("db-error"), elErrorMain = $("db-error-main");
+    var elResult = $("db-result"), elResultAvg = $("db-result-avg");
+    var elVerdict = $("db-result-verdict"), elComment = $("db-result-comment");
+    var btnCopy = $("db-copy"), elCopyStatus = $("db-copy-status");
+    var elOffset = $("db-offset"), elOffsetVal = $("db-offset-val"), btnReset = $("db-reset");
+    var segs = document.querySelectorAll(".db-scale i");
+
+    var stream = null, ctx = null, analyser = null, buf = null, rafId = 0;
+    var running = false, smoothDb = null, lastPaint = 0;
+    var calib = 0;
+    var avgActive = false, avgStart = 0, avgSumSq = 0, avgCount = 0, avgTimer = 0;
+
+    try {
+      var saved = parseInt(localStorage.getItem(STORE_KEY) || "0", 10);
+      if (!isNaN(saved) && saved >= -15 && saved <= 15) calib = saved;
+    } catch (e) {}
+    elOffset.value = String(calib);
+    elOffsetVal.textContent = (calib > 0 ? "+" : "") + calib + " dB";
+
+    function zoneOf(db) {
+      if (db < 55) return { key: "quiet", title: "偏安靜", text: "像圖書館或深夜書房，適合深度專注，但創意聯想容易卡住。" };
+      if (db <= 75) {
+        if (db >= 65 && db <= 72) return { key: "gold", title: "靈感剛剛好 ✨", text: "正落在 65–72 dB 黃金區，接近研究中 70 分貝的咖啡廳背景音。" };
+        return { key: "good", title: "靈感剛剛好 ✨", text: "像人聲與杯盤混成的咖啡廳背景音，研究顯示中等音量最容易激發創意。" };
+      }
+      if (db < 80) return { key: "loud", title: "有點太吵了", text: "容易分心，講話要刻意提高音量。" };
+      return { key: "veryloud", title: "有點太吵了", text: "80 dB 以上，講話要明顯提高音量，比較難專心發想。" };
+    }
+
+    function paint(db) {
+      elNumber.textContent = String(Math.round(db));
+      var clamped = Math.max(MIN_DB, Math.min(MAX_DB, db));
+      var angle = -90 + (clamped - MIN_DB) / (MAX_DB - MIN_DB) * 180;
+      elNeedle.setAttribute("transform", "rotate(" + angle.toFixed(1) + " 150 150)");
+      var z = zoneOf(db);
+      if (elStatus.getAttribute("data-zone") !== z.key) {
+        elStatus.setAttribute("data-zone", z.key);
+        elTitle.textContent = z.title;
+        elText.textContent = z.text;
+      }
+      var seg = db < 55 ? "quiet" : db < 65 ? "good" : db <= 72 ? "gold" : db <= 75 ? "good2" : "loud";
+      for (var i = 0; i < segs.length; i++) {
+        segs[i].classList.toggle("on", segs[i].getAttribute("data-seg") === seg);
+      }
+    }
+
+    function rms() {
+      analyser.getFloatTimeDomainData(buf);
+      var sum = 0;
+      for (var i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+      return Math.sqrt(sum / buf.length);
+    }
+
+    function loop(now) {
+      if (!running) return;
+      rafId = requestAnimationFrame(loop);
+      var r = rms();
+      var db = 20 * Math.log10(Math.max(r, 1e-7)) + OFFSET + calib;
+      db = Math.max(20, Math.min(110, db));
+      // 平滑：指數移動平均，數字不會亂跳
+      smoothDb = smoothDb === null ? db : smoothDb + 0.12 * (db - smoothDb);
+      if (avgActive) {
+        avgSumSq += Math.pow(10, db / 10);
+        avgCount++;
+      }
+      if (now - lastPaint > 120) {
+        lastPaint = now;
+        paint(smoothDb);
+      }
+    }
+
+    function inAppBrowser() {
+      return /Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent || "");
+    }
+
+    function showError(msg) {
+      elErrorMain.textContent = "";
+      var s = document.createElement("strong");
+      s.textContent = msg;
+      elErrorMain.appendChild(s);
+      elError.hidden = false;
+    }
+
+    function start() {
+      elError.hidden = true;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showError(inAppBrowser() ? "這個內建瀏覽器無法使用麥克風。" : "這個瀏覽器不支援麥克風測量。");
+        return Promise.reject(new Error("unsupported"));
+      }
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) {
+        showError("這個瀏覽器不支援音訊分析。");
+        return Promise.reject(new Error("no-audiocontext"));
+      }
+      btnToggle.disabled = true;
+      return navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+      }).then(function (s) {
+        stream = s;
+        ctx = new AC();
+        var resume = ctx.state === "suspended" ? ctx.resume() : Promise.resolve();
+        return resume.then(function () {
+          var src = ctx.createMediaStreamSource(stream);
+          analyser = ctx.createAnalyser();
+          analyser.fftSize = 2048;
+          analyser.smoothingTimeConstant = 0;
+          src.connect(analyser);
+          buf = new Float32Array(analyser.fftSize);
+          running = true;
+          smoothDb = null;
+          btnToggle.disabled = false;
+          btnToggle.textContent = "停止";
+          elStatus.setAttribute("data-zone", "idle");
+          elTitle.textContent = "測量中…";
+          elText.textContent = "把手機放在桌上，讓它聽一下周圍的聲音。";
+          rafId = requestAnimationFrame(loop);
+        });
+      }).catch(function (err) {
+        btnToggle.disabled = false;
+        stopTracks();
+        var name = err && err.name;
+        var msg = err && err.message;
+        if (name === "NotAllowedError" || name === "SecurityError" || name === "PermissionDeniedError") {
+          showError(inAppBrowser() ? "這個內建瀏覽器沒有開啟麥克風權限。" : "麥克風權限沒有開啟。");
+        } else if (name === "NotFoundError" || name === "OverconstrainedError" || name === "NotReadableError") {
+          showError("找不到可用的麥克風。");
+        } else if (msg !== "unsupported" && msg !== "no-audiocontext") {
+          showError("無法開啟麥克風。");
+        }
+        throw err;
+      });
+    }
+
+    function stopTracks() {
+      if (stream) {
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        stream = null;
+      }
+      if (ctx) {
+        try { ctx.close(); } catch (e) {}
+        ctx = null;
+      }
+      analyser = null;
+    }
+
+    function cancelAverage() {
+      avgActive = false;
+      clearInterval(avgTimer);
+      btnAvg.textContent = "測 10 秒平均";
+      btnAvg.disabled = false;
+    }
+
+    function stop() {
+      running = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      stopTracks();
+      if (avgActive) cancelAverage();
+      btnToggle.textContent = "開始測量";
+      elStatus.setAttribute("data-zone", "idle");
+      elTitle.textContent = "已停止";
+      elText.textContent = "想再測一次，按「開始測量」就好。";
+      for (var i = 0; i < segs.length; i++) segs[i].classList.remove("on");
+    }
+
+    function finishAverage() {
+      avgActive = false;
+      clearInterval(avgTimer);
+      btnAvg.textContent = "測 10 秒平均";
+      btnAvg.disabled = false;
+      var avg = avgCount ? 10 * Math.log10(avgSumSq / avgCount) : (smoothDb || 0);
+      var z = zoneOf(avg);
+      elResultAvg.textContent = String(Math.round(avg));
+      elVerdict.textContent = z.title;
+      elComment.textContent = z.text;
+      elCopyStatus.textContent = "";
+      elResult.hidden = false;
+      elResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (typeof gtag === "function") gtag("event", "decibel_average_done", { db_zone: z.key });
+    }
+
+    function startAverage() {
+      elResult.hidden = true;
+      avgActive = true;
+      avgSumSq = 0;
+      avgCount = 0;
+      avgStart = Date.now();
+      btnAvg.disabled = true;
+      btnAvg.textContent = "測量中 " + AVG_SECONDS + " 秒";
+      avgTimer = setInterval(function () {
+        var left = Math.ceil(AVG_SECONDS - (Date.now() - avgStart) / 1000);
+        if (left <= 0) finishAverage();
+        else btnAvg.textContent = "測量中 " + left + " 秒";
+      }, 200);
+    }
+
+    btnToggle.addEventListener("click", function () {
+      if (running) { stop(); return; }
+      start().then(function () {
+        if (typeof gtag === "function") gtag("event", "decibel_start");
+      }).catch(function () {});
+    });
+
+    btnAvg.addEventListener("click", function () {
+      if (avgActive) return;
+      if (running) { startAverage(); return; }
+      start().then(startAverage).catch(function () {});
+    });
+
+    function legacyCopy() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = SHARE_URL;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+
+    btnCopy.addEventListener("click", function () {
+      var done = function () { elCopyStatus.textContent = "已複製網址，可以貼給朋友了。"; };
+      var fail = function () { elCopyStatus.textContent = "無法自動複製，請手動複製：" + SHARE_URL; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(SHARE_URL).then(done, function () { legacyCopy() ? done() : fail(); });
+      } else {
+        legacyCopy() ? done() : fail();
+      }
+    });
+
+    function setCalib(v) {
+      calib = v;
+      elOffset.value = String(v);
+      elOffsetVal.textContent = (v > 0 ? "+" : "") + v + " dB";
+      try { localStorage.setItem(STORE_KEY, String(v)); } catch (e) {}
+    }
+    elOffset.addEventListener("input", function () { setCalib(parseInt(elOffset.value, 10) || 0); });
+    btnReset.addEventListener("click", function () { setCalib(0); });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden && running) stop();
+    });
+  })();
+  </script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

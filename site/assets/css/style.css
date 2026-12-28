@@ -914,3 +914,17 @@ html.story-modal-open { overflow: hidden; }
   font-weight: 700;
   color: #111111;
 }
+
+/* 文章內的小工具入口卡 */
+.tool-entry {
+  margin: 2rem 0; padding: 1.1rem 1.2rem 1.2rem;
+  border: 1.5px solid var(--ink); border-radius: 18px; background: #FFFCF6;
+}
+.tool-entry-kicker { margin: 0; font-size: 0.8rem; letter-spacing: 0.1em; color: var(--blue-gray-dark); }
+.tool-entry .tool-entry-title { margin: 0.1rem 0 0.4rem; font-size: 1.2rem; color: var(--ink); }
+.tool-entry p { font-size: 0.95rem; color: var(--ink-soft); }
+.tool-entry-btn {
+  display: inline-block; margin-top: 0.2rem; padding: 0.6rem 1.2rem; border-radius: 999px;
+  background: var(--ink); color: var(--cream); text-decoration: none;
+}
+.tool-entry-btn:hover { background: var(--orange-dark); color: var(--cream); }
