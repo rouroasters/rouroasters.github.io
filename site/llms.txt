@@ -13,6 +13,7 @@ ROU Roasters 官網：https://rouroasters.github.io/
 
 ## 咖啡知識與指南文章
 
+- [喝完咖啡再睡一下，真的比較清醒嗎？](https://rouroasters.github.io/blog/coffee-nap/): 整理咖啡小睡（Coffee Nap）的研究。喝完咖啡再短暫小睡的人，在駕駛模擬器上出錯次數比只喝咖啡的人少，但這不代表這樣開車就安全。
 - [咖啡廳有點吵，為什麼反而比較有靈感？](https://rouroasters.github.io/blog/cafe-noise-creativity/): 整理咖啡廳環境音與創意表現的研究。做創意題目時，70 分貝的中等音量比 50 分貝好，85 分貝反而變差，但後來的研究結果不一。
 - [拿鐵拉花有差嗎？研究比較有拉花和沒拉花](https://rouroasters.github.io/blog/latte-art-value/): 英國咖啡店研究比較同款拿鐵有拉花和沒拉花的差別，整理可能原因、拉花形狀的影響與研究限制。
 - [濃縮咖啡跟手沖、美式咖啡，哪一杯咖啡因比較多？](https://rouroasters.github.io/blog/espresso-vs-drip-caffeine/): 比較濃縮、雙份濃縮、手沖與超商中杯美式的咖啡因含量，說明濃度與一杯總量的差別。
