@@ -13,6 +13,7 @@ ROU Roasters 官網：https://rouroasters.github.io/
 
 ## 咖啡知識與指南文章
 
+- [拿鐵和卡布奇諾差在哪？七種常見咖啡的配方圖解](https://rouroasters.github.io/blog/latte-cappuccino-coffee-drinks-differences/): 拿鐵和卡布奇諾都是濃縮咖啡加牛奶，差別在牛奶和奶泡的比例。用同款玻璃杯的剖面圖，比較拿鐵、卡布奇諾、馥列白、美式、義式瑪奇朵、焦糖瑪奇朵和摩卡。
 - [咖啡期貨大漲，你買的那杯咖啡會跟著變貴嗎？](https://rouroasters.github.io/blog/coffee-futures-price-rise-your-cup/): 整理 2026 年 12 月 23 日咖啡期貨上漲的新聞，以及美國農業部經濟研究局與哈佛合作的生豆價格研究。光看一天的期貨漲幅，其實還很難判斷明天買的那杯咖啡會不會變貴。
 - [黑咖啡能醒酒，還是能解宿醉？](https://rouroasters.github.io/blog/coffee-alcohol-hangover/): 整理喝酒時搭配咖啡因的實驗與宿醉研究回顧。喝酒時搭配咖啡因，酒精濃度沒有比較低；隔天宿醉時喝黑咖啡有沒有用，目前查到的研究沒有直接測過。
 - [靠咖啡熬夜跨年，真的能撐到天亮嗎？](https://rouroasters.github.io/blog/caffeine-staying-up-new-year/): 整理哈佛醫學院的實驗與一項 77 小時不睡實驗。補充咖啡因的人反應退步得比較少，但自己還是覺得更睏，咖啡因也沒辦法取代睡眠。
